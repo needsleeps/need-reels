@@ -2,10 +2,11 @@
 
 **English** | [ไทย](docs/README.th.md) | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md)
 
-A small, customizable desktop shell for **TikTok**, **YouTube Shorts** and **Facebook
-Reels**, written in Rust with [Tauri 3 (alpha)](https://tauri.app) on its CEF runtime. It
-ships its own Chromium, so it behaves the same everywhere and shows up as **Need Reels**
-(not as a browser) in the system volume mixer. Open source under the MIT license.
+A small, customizable desktop shell for **TikTok**, **YouTube Shorts**, **Facebook
+Reels**, **Instagram Reels** and **Douyin**, written in Rust with
+[Tauri 2](https://tauri.app). It uses the webview that comes with the operating system
+(WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux), so the download is only a
+few megabytes. Open source under the MIT license.
 
 | Portrait feed with pinned shortcuts | Settings |
 | --- | --- |
@@ -13,8 +14,11 @@ ships its own Chromium, so it behaves the same everywhere and shows up as **Need
 
 ## Quick start
 
-1. Download `Need.Reels_x.y.z_x64-setup.exe` from
-   [Releases](https://github.com/needsleeps/need-reels/releases) and run it.
+1. Download the installer for your system from
+   [Releases](https://github.com/needsleeps/need-reels/releases) and run it
+   (see [Install](#install)).
+
+   > Version 0.1.0 could not play TikTok or Douyin clips. Use 0.1.1 or newer.
 2. Sign in to the site you want (the app keeps its own browser profile).
 3. Click the round floating button to open the controls; drag it to move it.
 4. Open **Settings** (sliders icon) to switch platform, toggle features and pick up to
@@ -22,8 +26,8 @@ ships its own Chromium, so it behaves the same everywhere and shows up as **Need
    next, or click-through).
 5. Drag up / down on a clip for next / previous, double-click to like.
 
-> Unofficial. Not affiliated with, endorsed by, or sponsored by TikTok/ByteDance,
-> Google/YouTube or Meta/Facebook. Need Reels only displays those websites and adds local
+> Unofficial. Not affiliated with, endorsed by, or sponsored by TikTok/Douyin/ByteDance,
+> Google/YouTube or Meta/Facebook/Instagram. Need Reels only displays those websites and adds local
 > UI on top; your use of each site is still subject to its own terms.
 
 ## Features
@@ -72,7 +76,7 @@ Tray → *Open settings folder* opens the config directory:
 
 | File | Purpose |
 | --- | --- |
-| `settings.json` | every option, including shortcuts, sizes, `ambient_fps`, the start page per platform (`start_urls`) and extra Chromium switches (`webview_args`) |
+| `settings.json` | every option, including shortcuts, sizes, `ambient_fps`, the start page per platform (`start_urls`) and extra WebView2 switches on Windows (`webview_args`) |
 | `user.css` | your own CSS, applied to every supported site |
 | `user.js` | your own JavaScript, run on every supported site |
 
@@ -87,16 +91,27 @@ Restart the app after editing these files. Example `user.css`:
 
 Download from [Releases](https://github.com/needsleeps/need-reels/releases):
 
-- **Windows 10/11 x64**: `-setup.exe` installer (about 126 MB, Chromium included).
-  Updates are downloaded in-app and verified with the project's signing key.
-- **macOS / Linux**: no prebuilt packages yet. The code is cross-platform but has only
-  been built and tested on Windows; build from source and please report results.
+| System | File |
+| --- | --- |
+| Windows 10/11 x64 | `Need.Reels_x.y.z_x64-setup.exe` (or the `.msi`) |
+| macOS, Apple Silicon | `Need.Reels_x.y.z_aarch64.dmg` |
+| macOS, Intel | `Need.Reels_x.y.z_x64.dmg` |
+| Linux x64 | `.AppImage`, `.deb` or `.rpm` |
 
-The installer is not code-signed, so Windows SmartScreen may ask for confirmation.
+- **Windows** is the system the app is developed and tested on. It needs the WebView2
+  runtime, which Windows 11 already has; the installer downloads it when it is missing.
+- **macOS and Linux** packages are built automatically but have not been run by the
+  maintainer yet. Please report what works and what does not.
+- On Linux, clips need the GStreamer codecs for H.264/AAC (for example `gstreamer1.0-libav`
+  and `gstreamer1.0-plugins-good` on Debian/Ubuntu).
+- The packages are not code-signed. Windows SmartScreen may ask for confirmation. On
+  macOS, run `xattr -cr "/Applications/Need Reels.app"` once if the app is reported as
+  damaged.
+- Updates are downloaded in-app and verified with the project's signing key.
 
 ## Build from source
 
-Requirements: [Rust](https://rustup.rs) 1.95+, Node.js 18+ (only for the Tauri CLI), CMake and Ninja (for CEF), and the
+Requirements: [Rust](https://rustup.rs) 1.77+, Node.js 18+ (only for the Tauri CLI) and the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
 
 ```sh
@@ -112,12 +127,13 @@ npm run build    # produce installers in src-tauri/target/release/bundle
 ## Releasing
 
 1. Bump `version` in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`.
-2. Build with `TAURI_SIGNING_PRIVATE_KEY` set: `npx tauri build --bundles nsis`.
-3. Create a GitHub release `vX.Y.Z` with the `-setup.exe`, its `.sig` and a `latest.json`
-   that points at them; the in-app updater reads
+2. Run the **Release** workflow (Actions tab), or push a `vX.Y.Z` tag. It builds the
+   Windows, macOS and Linux packages, signs the update files with the
+   `TAURI_SIGNING_PRIVATE_KEY` repository secret and collects everything, including
+   `latest.json`, in a draft release.
+3. Test an installer from the draft, then publish it. The in-app updater reads
    `releases/latest/download/latest.json`.
 
-Releases are built locally for now; a CI workflow for the CEF runtime is not set up yet.
 The public key that verifies updates lives in `src-tauri/tauri.conf.json`.
 
 ## How it works
@@ -132,7 +148,7 @@ src-tauri/capabilities/    what the remote page may call (only `nr_event`)
 The video sites are remote content, so they get exactly one command, `nr_event`, whose
 inputs are validated in Rust. They cannot reach the updater, the file system or any other
 Tauri API, and the app only opens overlay windows for `https://` pages on `tiktok.com`,
-`youtube.com` and `facebook.com`.
+`youtube.com`, `facebook.com`, `instagram.com` and `douyin.com`.
 
 Adding a platform means adding one entry to `ADAPTERS` in `inject.js` (selectors for
 next/previous, comments, like, creator link, plus its CSS), its host in
@@ -147,10 +163,14 @@ next/previous, comments, like, creator link, plus its CSS), its host in
 - Facebook Reels requires being signed in. Next / previous, like and comments are located
   by accessible name (English and Thai). "Do not disturb" mutes notification sounds and
   hides chat tabs and pop-ups while keeping clip audio.
-- Instagram Reels and Douyin are new and experimental: both need you to sign in, the layout
-  fits the window, but next / previous, like, comments and the profile overlay have not been
-  verified on a signed-in account yet.
-- Tauri 3 and its CEF runtime are alpha software; expect rough edges.
+- Douyin plays without an account: the app opens the recommended feed, hides the sign-in
+  prompt while the site's menus are hidden (show the menus to sign in) and hides live
+  rooms. Next / previous, comments and the profile link were checked signed out; liking
+  needs an account and has not been verified.
+- Instagram Reels requires being signed in. Its adapter is experimental and has not been
+  verified on an account yet.
+- On Windows the system volume mixer lists the app's sound as "Microsoft Edge WebView2".
+  That is how the system webview works; it cannot be renamed from the app.
 - Liking, commenting and following need you to be signed in on that site.
 - Signing in with Google/Facebook may be refused inside embedded browsers; QR-code or
   phone/e-mail sign-in works best.

@@ -18,6 +18,24 @@
             : null;
   if (!PLATFORM) return;
 
+  // Douyin routes a visitor without an account from the feed URL to its curated grid a moment
+  // after loading. Need Reels is for the swipeable feed, so go back to it once per window; the
+  // grid stays reachable from the site's own menu afterwards.
+  if (PLATFORM === 'douyin') {
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (++tries > 40) return clearInterval(timer);
+      if (location.pathname !== '/jingxuan') return;
+      clearInterval(timer);
+      try {
+        if (sessionStorage.getItem('nr-dy-feed')) return;
+        sessionStorage.setItem('nr-dy-feed', '1');
+      } catch (e) {}
+      const tab = document.querySelector('a[href*="recommend=1"]');
+      if (tab) tab.click();
+      else location.replace('https://www.douyin.com/?recommend=1&from_nav=1');
+    }, 500);
+  }
   // A viewer window has no use for web notifications: answer "denied" so sites neither raise the
   // browser permission prompt nor show their own "turn on notifications" hints.
   try {
@@ -300,6 +318,8 @@ html{--nr-nav-w:84px}
 html.nr-hide-nav [class*="DivSideNavPlaceholderContainer"]{display:none!important}
 html.nr-fill [data-e2e="anchoring-player-column"]{padding:0!important}
 html.nr-fill #column-list-container{border-radius:0!important}
+/* the site keeps the feed at least 420px wide, which overflows narrow portrait windows */
+html.nr-fill main[id^="main-content"]{min-width:0!important;max-width:100vw!important}
 /* Comment panel: no black frame; on narrow (phone-like) windows it becomes a bottom sheet
    over the clip instead of squeezing the player. */
 html.nr-fill aside[class*="OneColumnSidebar"] section[class*="Comment"]{margin:0!important;border-radius:0!important;
@@ -560,19 +580,47 @@ html{--nr-nav-w:72px}
 body{min-width:0!important}
 html.nr-hide-nav #douyin-navigation{display:none!important}
 html.nr-hide-nav #douyin-right-container > div:has([data-e2e="searchbar-input"]):not(:has(#slidelist)){display:none!important}
-html.nr-feed.nr-fill #douyin-right-container{margin:0!important;padding:0!important;width:100vw!important;max-width:100vw!important}
+/* --nr-dy-l / --nr-dy-t: room the site's side menu and header take while they are shown */
+html{--nr-dy-l:72px;--nr-dy-t:56px}
+html.nr-hide-nav{--nr-dy-l:0px;--nr-dy-t:0px}
+html.nr-feed.nr-fill #douyin-right-container{margin:0!important;padding:0!important;width:calc(100vw - var(--nr-dy-l))!important;max-width:100vw!important}
 html.nr-feed.nr-fill #douyin-right-container > div:has(#slidelist),html.nr-feed.nr-fill #douyin-right-container div:has(> #slidelist),
-html.nr-feed.nr-fill #douyin-right-container div:has(> div > #slidelist){padding:0!important;margin:0!important;width:100%!important;height:100vh!important}
-html.nr-feed.nr-fill #slidelist{width:100vw!important;height:100vh!important;padding:0!important;margin:0!important}
+html.nr-feed.nr-fill #douyin-right-container div:has(> div > #slidelist){padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - var(--nr-dy-t))!important}
+html.nr-feed.nr-fill #slidelist{width:100%!important;height:calc(100vh - var(--nr-dy-t))!important;padding:0!important;margin:0!important}
 html.nr-feed.nr-fill #slidelist [data-e2e="slideList"]{width:100%!important;height:100%!important;inset:0!important;padding:0!important}
 html.nr-feed.nr-fill #slidelist [data-e2e="slideList"] > div{width:100%!important;height:100%!important}
 html.nr-feed.nr-fill [data-e2e="feed-item"],html.nr-feed.nr-fill [data-e2e="feed-active-video"]{width:100%!important;height:100%!important;border-radius:0!important}
-/* the sign-in panel is 740px wide; shrink it to fit instead of cutting it off */
+/* Clips play without an account. While the site's menus are hidden, so is its sign-in prompt
+   (it pops up by itself and covers the clip); show the menus to reach the sign-in button. The
+   panel is 740px wide, so it is shrunk to fit a narrow window instead of being cut off. */
+html.nr-hide-nav [id^="login-full-panel"],html.nr-hide-nav div:has(> div > #douyin-login-new-id),html.nr-hide-nav div:has(> #login-panel-new){display:none!important}
 @media (max-width:760px){#login-panel-new{zoom:min(1, calc(100vw / 740px))}}
+/* live-stream preview card that floats over the clip */
+html.nr-feed.nr-fill [data-e2e="feed-live"]{display:none!important}
+@media (max-width:640px){
+  /* narrow window: the comment / related panel becomes a bottom sheet instead of squeezing the
+     clip. The site closes the panel by giving it zero width, so its width is left alone and the
+     336px panel is zoomed up to the window width instead. */
+  html.nr-fill [data-e2e="feed-active-video"] > .playerContainer{width:100%!important}
+  html.nr-fill [data-e2e="feed-active-video"] > #videoSideCard{position:absolute!important;right:0!important;left:auto!important;
+    top:auto!important;bottom:0!important;zoom:calc(100vw / 336px);
+    height:calc(var(--nr-sheet-height,68vh) / (100vw / 336px))!important;z-index:60;
+    border-radius:13px 13px 0 0;overflow:hidden;filter:drop-shadow(0 -8px 24px rgba(0,0,0,.5))}
+  html.nr-fill #videoSideCard #relatedVideoCard{height:100%!important}
+}
+/* the site's own up / down arrows sit on top of the like and comment counts; swipes, the wheel,
+   the arrow keys and Need Reels' own buttons still change clips */
+html.nr-feed.nr-gest.nr-fill div:has(> [data-e2e="video-switch-prev-arrow"]){display:none!important}
 html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-video"] *{-webkit-user-select:none;user-select:none}
 `,
       isFeed: () => !!document.querySelector('[data-e2e="feed-active-video"]'),
-      video: () => document.querySelector('[data-e2e="feed-active-video"] video'),
+      // the active slide can also hold a hidden or thumbnail-sized <video>; take the real clip
+      video() {
+        for (const v of document.querySelectorAll('[data-e2e="feed-active-video"] video')) {
+          if (v.getBoundingClientRect().width > 200) return v;
+        }
+        return null;
+      },
       ambient() {
         return this.isFeed() ? null : false;
       },

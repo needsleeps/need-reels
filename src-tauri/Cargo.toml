@@ -1,24 +1,21 @@
 [package]
 name = "need-reels"
-version = "0.1.0"
-description = "Lightweight, customizable desktop shell for TikTok, YouTube Shorts and Facebook Reels"
+version = "0.1.1"
+description = "Lightweight, customizable desktop shell for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin"
 authors = ["NeedSleep"]
 license = "MIT"
 repository = "https://github.com/needsleeps/need-reels"
 edition = "2021"
-rust-version = "1.95"
+rust-version = "1.77"
 
 [build-dependencies]
-tauri-build = { version = "3.0.0-alpha.4", features = [] }
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "3.0.0-alpha.6", features = ["tray-icon"] }
-# Bundled Chromium (CEF) instead of the system webview: its helper processes are this app's own
-# executable, so Windows attributes audio, tasks and notifications to Need Reels.
-tauri-runtime-cef = "3.0.0-alpha.7"
-tauri-plugin-updater = "3.0.0-alpha.3"
-tauri-plugin-global-shortcut = "3.0.0-alpha.3"
-tauri-plugin-single-instance = "3.0.0-alpha.3"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-updater = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

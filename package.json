@@ -1,8 +1,8 @@
 {
   "name": "need-reels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Lightweight, customizable desktop shell for TikTok, YouTube Shorts and Facebook Reels, built with Rust + Tauri",
+  "description": "Lightweight, customizable desktop shell for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin, built with Rust + Tauri",
   "license": "MIT",
   "scripts": {
     "tauri": "tauri",
@@ -10,6 +10,6 @@
     "build": "tauri build"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "3.0.0-alpha.6"
+    "@tauri-apps/cli": "^2"
   }
 }

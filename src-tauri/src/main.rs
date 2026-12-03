@@ -10,8 +10,7 @@ use settings::{is_allowed_url, Settings, FLAGS, PLATFORMS};
 use tauri::{
     menu::{CheckMenuItem, CheckMenuItemBuilder, MenuBuilder, MenuItemBuilder, SubmenuBuilder},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, LogicalSize, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent,
-    DynRuntime,
+    AppHandle, LogicalSize, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, Wry,
 };
 
 const INJECT: &str = include_str!("../inject/inject.js");
@@ -70,7 +69,7 @@ const PAGE_GUARD: &str = r"if(window.top!==window||!/(^|\.)(tiktok|youtube|faceb
 struct AppState {
     dir: PathBuf,
     settings: Mutex<Settings>,
-    checks: Mutex<HashMap<String, CheckMenuItem<DynRuntime>>>,
+    checks: Mutex<HashMap<String, CheckMenuItem<Wry>>>,
     /// Where the page's click-through shortcut button is (x, y, w, h in CSS px of the main
     /// window), so it can stay clickable while the rest of the window lets clicks through.
     ct_rect: Mutex<Option<(f64, f64, f64, f64)>>,
@@ -356,6 +355,12 @@ fn build_main(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .decorations(!s.hide_titlebar)
         .always_on_top(s.always_on_top)
         .initialization_script(&script);
+    #[cfg(windows)]
+    let builder = builder.additional_browser_args(&format!(
+        "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection \
+         --autoplay-policy=no-user-gesture-required {}",
+        s.webview_args
+    ));
     let win = builder.build()?;
     if s.opacity < 100 {
         set_opacity(&win, s.opacity);
@@ -397,6 +402,12 @@ fn open_peek(app: &AppHandle, url: &str) {
         .skip_taskbar(true)
         .always_on_top(s.always_on_top)
         .initialization_script(&script);
+    #[cfg(windows)]
+    let builder = builder.additional_browser_args(&format!(
+        "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection \
+         --autoplay-policy=no-user-gesture-required {}",
+        s.webview_args
+    ));
     let builder = match builder.parent(&main) {
         Ok(b) => b,
         Err(_) => return,
@@ -614,8 +625,8 @@ fn on_menu(app: &AppHandle, id: &str) {
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let s = snapshot(app);
-    let mut checks: HashMap<String, CheckMenuItem<DynRuntime>> = HashMap::new();
-    let mut check = |id: &str, label: &str, on: bool| -> tauri::Result<CheckMenuItem<DynRuntime>> {
+    let mut checks: HashMap<String, CheckMenuItem<Wry>> = HashMap::new();
+    let mut check = |id: &str, label: &str, on: bool| -> tauri::Result<CheckMenuItem<Wry>> {
         let item = CheckMenuItemBuilder::with_id(id, label).checked(on).build(app)?;
         checks.insert(id.to_string(), item.clone());
         Ok(item)
@@ -734,48 +745,8 @@ fn register_shortcuts(app: &AppHandle) {
 
 // ------------------------------------------------------------------ entry point
 
-/// Chromium switches for the embedded browser: autoplay with sound, plus whatever the user put
-/// in `webview_args` ("--name" or "--name=value", space separated). Read straight from the
-/// settings file because the runtime is configured before the app (and its paths) exist.
-fn cef_runtime() -> tauri_runtime_cef::Cef {
-    use tauri_runtime_cef::{AutoplayPolicy, Cef, RemoteDebugging};
-    let mut cef = Cef::default().autoplay(AutoplayPolicy::NoUserGestureRequired);
-    let dir = std::env::var_os(if cfg!(windows) { "APPDATA" } else { "XDG_CONFIG_HOME" })
-        .map(|d| PathBuf::from(d).join("inc.needsleep.needreels"));
-    if let Some(dir) = dir {
-        for arg in Settings::load(&dir).webview_args.split_whitespace() {
-            let arg = arg.trim_start_matches('-');
-            if arg.is_empty() {
-                continue;
-            }
-            let (name, value) = match arg.split_once('=') {
-                Some((name, value)) => (name, Some(value)),
-                None => (arg, None),
-            };
-            // The runtime refuses a debugging port passed as a plain switch; it has to be
-            // asked for explicitly.
-            if name == "remote-debugging-port" {
-                if let Some(port) = value.and_then(|v| v.parse().ok()) {
-                    // An earlier run without the port leaves this preference stored as
-                    // "off" in the profile, which would still refuse the server.
-                    cef = cef
-                        .remote_debugging(RemoteDebugging::Port { port, allowed_origins: Vec::new() })
-                        .global_preference("devtools.remote_debugging.allowed", true);
-                }
-                continue;
-            }
-            cef = cef.command_line_arg(name, value);
-        }
-    }
-    #[cfg(debug_assertions)]
-    eprintln!("cef runtime: {cef:?}");
-    cef
-}
-
-#[tauri_runtime_cef::cef_entry_point]
 fn main() {
     tauri::Builder::default()
-        .runtime(cef_runtime())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             show_main(app);
         }))

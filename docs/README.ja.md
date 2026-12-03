@@ -2,28 +2,42 @@
 
 [English](../README.md) | [ไทย](README.th.md) | **日本語** | [简体中文](README.zh-CN.md)
 
-**TikTok**、**YouTube ショート**、**Facebook リール**を見るための、小さくてカスタマイズ可能な
-デスクトップアプリです。Rust と [Tauri 3 (alpha)](https://tauri.app) で書かれ、Chromium (CEF)
-を同梱しているため、どの環境でも同じように動作し、システムの音量ミキサーにはブラウザー名ではなく
-**Need Reels** と表示されます。MIT ライセンスのオープンソースです。
+**TikTok**、**YouTube ショート**、**Facebook リール**、**Instagram リール**、**Douyin（抖音）**
+を見るための、小さくてカスタマイズ可能なデスクトップアプリです。Rust と
+[Tauri 2](https://tauri.app) で書かれ、OS に付属する WebView（Windows は WebView2、macOS は
+WKWebView、Linux は WebKitGTK）を使うため、ダウンロードは数 MB で済みます。
+MIT ライセンスのオープンソースです。
 
 | ピン留めショートカット付きの縦型フィード | 設定画面（英語 / タイ語） |
 | --- | --- |
 | ![縦型フィード](images/main.jpg) | ![設定画面](images/settings.jpg) |
 
-> 非公式アプリです。TikTok/ByteDance、Google/YouTube、Meta/Facebook とは一切関係がなく、
+> 非公式アプリです。TikTok/Douyin/ByteDance、Google/YouTube、Meta/Facebook/Instagram とは一切関係がなく、
 > 承認や支援も受けていません。本アプリは各サイトを表示し、その上にローカルの操作 UI を
 > 追加するだけです。各サイトの利用にはそれぞれの利用規約が適用されます。
 
 ## インストール
 
-- **Windows 10/11 (64 ビット)**: [Releases](https://github.com/needsleeps/need-reels/releases)
-  から `Need.Reels_x.y.z_x64-setup.exe` をダウンロードして実行します（約 126 MB、Chromium 込み）。
-  アップデートはアプリ内で取得され、プロジェクトの署名鍵で検証されます。
-- **macOS / Linux**: ビルド済みパッケージはまだありません。コードはクロスプラットフォーム
-  ですが、現時点でビルドと動作確認を行っているのは Windows のみです。
+[Releases](https://github.com/needsleeps/need-reels/releases) からダウンロードします。
 
-インストーラーにはコード署名がないため、Windows SmartScreen が確認を求めることがあります。
+| システム | ファイル |
+| --- | --- |
+| Windows 10/11 (64 ビット) | `Need.Reels_x.y.z_x64-setup.exe`（または `.msi`） |
+| macOS（Apple シリコン） | `Need.Reels_x.y.z_aarch64.dmg` |
+| macOS（Intel） | `Need.Reels_x.y.z_x64.dmg` |
+| Linux (64 ビット) | `.AppImage`、`.deb`、`.rpm` |
+
+- 開発と動作確認は **Windows** で行っています。WebView2 ランタイムが必要です（Windows 11 には
+  標準で入っています。ない場合はインストーラーがダウンロードします）。
+- **macOS と Linux** のパッケージは自動ビルドされていますが、メンテナーによる実機での確認は
+  まだです。動作状況を報告していただけると助かります。
+- Linux で動画を再生するには、H.264/AAC 用の GStreamer コーデックが必要です（Debian/Ubuntu
+  では `gstreamer1.0-libav` と `gstreamer1.0-plugins-good` など）。
+- パッケージにはコード署名がないため、Windows SmartScreen が確認を求めることがあります。
+  macOS で「壊れている」と表示された場合は、`xattr -cr "/Applications/Need Reels.app"` を
+  一度実行してください。
+- アップデートはアプリ内で取得され、プロジェクトの署名鍵で検証されます。
+- バージョン 0.1.0 では TikTok と Douyin の動画を再生できません。0.1.1 以降をお使いください。
 
 ## 使い方
 
@@ -49,7 +63,9 @@
 
 ## 機能
 
-- **3 つのプラットフォームを 1 つの設定で**: 操作パネル、設定画面、トレイから切り替え可能
+- **5 つのプラットフォームを 1 つの設定で**: 操作パネル、設定画面、トレイから切り替え可能
+- **30 言語の設定画面**: システムの言語に従うか、自分で選べます（アラビア語、ペルシア語、
+  ヘブライ語は右から左の表示）
 - **ダブルクリックで「いいね」**（取り消しはしません）、ハートのアニメーション付き
 - **スクロールバーを非表示**（スクロール自体は通常どおり可能）
 - **横長または縦長（スマホ風）レイアウト**、ウィンドウサイズは別々に記憶
@@ -73,7 +89,7 @@
 
 | ファイル | 用途 |
 | --- | --- |
-| `settings.json` | すべての設定。ショートカット、サイズ、`ambient_fps`、プラットフォームごとの開始ページ (`start_urls`)、追加の Chromium スイッチ (`webview_args`) を含みます |
+| `settings.json` | すべての設定。ショートカット、サイズ、`ambient_fps`、プラットフォームごとの開始ページ (`start_urls`)、Windows 用の追加 WebView2 スイッチ (`webview_args`) を含みます |
 | `user.css` | 対応サイトすべてに適用される独自の CSS |
 | `user.js` | 対応サイトすべてで実行される独自の JavaScript |
 
@@ -93,7 +109,12 @@
 - ウィンドウの不透明度は現在 Windows のみ対応です。
 - 各サイトの現在のページ構造に依存しているため、サイトのデザイン変更によりジェスチャーや
   背景が動かなくなることがあります。
-- Tauri 3 と CEF ランタイムは alpha 版です。不安定な部分があるかもしれません。
+- Douyin はアカウントなしで視聴できます。アプリはおすすめフィードを開き、サイトのメニューを
+  隠している間はログインの案内を非表示にし（ログインするときはメニューを表示します）、
+  ライブ配信も非表示にします。「いいね」にはアカウントが必要で、動作は未確認です。
+- Instagram リールはサインインが必要です。この部分は実験的で、実際のアカウントでは未確認です。
+- Windows の音量ミキサーでは、アプリの音声は「Microsoft Edge WebView2」と表示されます。
+  OS の WebView を使っているためで、アプリ側では変更できません。
 
 ソースからのビルド方法とコード構成は[英語版 README](../README.md#build-from-source)
 をご覧ください。不具合は [Issues](https://github.com/needsleeps/need-reels/issues) へお願いします。

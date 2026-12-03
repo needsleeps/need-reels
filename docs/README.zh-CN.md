@@ -2,27 +2,40 @@
 
 [English](../README.md) | [ไทย](README.th.md) | [日本語](README.ja.md) | **简体中文**
 
-一个小巧、可自定义的桌面程序，用来观看 **TikTok**、**YouTube Shorts** 和
-**Facebook Reels**。使用 Rust 和 [Tauri 3 (alpha)](https://tauri.app) 编写，自带 Chromium
-(CEF)，因此在不同电脑上表现一致，并且在系统音量合成器中显示为 **Need Reels** 而不是浏览器名称。
+一个小巧、可自定义的桌面程序，用来观看 **TikTok**、**YouTube Shorts**、
+**Facebook Reels**、**Instagram Reels** 和**抖音**。使用 Rust 和
+[Tauri 2](https://tauri.app) 编写，直接使用操作系统自带的 WebView（Windows 上是 WebView2，
+macOS 上是 WKWebView，Linux 上是 WebKitGTK），所以安装包只有几 MB。
 本项目以 MIT 许可证开源。
 
 | 带固定快捷按钮的竖屏信息流 | 设置界面（英语 / 泰语） |
 | --- | --- |
 | ![竖屏信息流](images/main.jpg) | ![设置界面](images/settings.jpg) |
 
-> 非官方应用。与 TikTok/字节跳动、Google/YouTube、Meta/Facebook 没有任何关联，
+> 非官方应用。与 TikTok/抖音/字节跳动、Google/YouTube、Meta/Facebook/Instagram 没有任何关联，
 > 也未获得其认可或赞助。本程序只是显示这些网站，并在其上添加本地控制界面；
 > 使用各网站时仍须遵守该网站自己的条款。
 
 ## 安装
 
-- **Windows 10/11（64 位）**：从 [Releases](https://github.com/needsleeps/need-reels/releases)
-  下载 `Need.Reels_x.y.z_x64-setup.exe` 并运行（约 126 MB，已包含 Chromium）。
-  更新在程序内下载，并用项目的签名密钥校验。
-- **macOS / Linux**：暂无预编译安装包。代码是跨平台的，但目前只在 Windows 上构建和测试过。
+从 [Releases](https://github.com/needsleeps/need-reels/releases) 下载：
 
-安装程序没有代码签名，Windows SmartScreen 可能会要求确认。
+| 系统 | 文件 |
+| --- | --- |
+| Windows 10/11（64 位） | `Need.Reels_x.y.z_x64-setup.exe`（或 `.msi`） |
+| macOS（Apple 芯片） | `Need.Reels_x.y.z_aarch64.dmg` |
+| macOS（Intel） | `Need.Reels_x.y.z_x64.dmg` |
+| Linux（64 位） | `.AppImage`、`.deb` 或 `.rpm` |
+
+- 程序在 **Windows** 上开发和测试，需要 WebView2 运行时（Windows 11 已自带；没有时安装程序会
+  自动下载）。
+- **macOS 和 Linux** 的安装包由自动构建生成，维护者还没有在真机上运行过，欢迎反馈使用情况。
+- 在 Linux 上播放视频需要安装 H.264/AAC 的 GStreamer 解码器（Debian/Ubuntu 上例如
+  `gstreamer1.0-libav` 和 `gstreamer1.0-plugins-good`）。
+- 安装包没有代码签名，Windows SmartScreen 可能会要求确认。在 macOS 上如果提示应用已损坏，
+  请运行一次 `xattr -cr "/Applications/Need Reels.app"`。
+- 更新在程序内下载，并用项目的签名密钥校验。
+- 0.1.0 版无法播放 TikTok 和抖音的视频，请使用 0.1.1 或更高版本。
 
 ## 快速上手
 
@@ -45,7 +58,8 @@
 
 ## 功能
 
-- **三个平台，一套设置**：可从控制栏、设置界面或托盘切换
+- **五个平台，一套设置**：可从控制栏、设置界面或托盘切换
+- **设置界面支持 30 种语言**：跟随系统语言，也可以自行选择（阿拉伯语、波斯语和希伯来语为从右到左排版）
 - **双击点赞**（不会取消点赞），带爱心动画
 - **隐藏滚动条**，页面仍可正常滚动
 - **横屏或竖屏（手机样式）布局**，分别记住窗口大小
@@ -67,7 +81,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `settings.json` | 全部选项，包括快捷键、窗口大小、`ambient_fps`、各平台的起始页面 (`start_urls`) 以及额外的 Chromium 开关 (`webview_args`) |
+| `settings.json` | 全部选项，包括快捷键、窗口大小、`ambient_fps`、各平台的起始页面 (`start_urls`) 以及 Windows 上额外的 WebView2 开关 (`webview_args`) |
 | `user.css` | 你自己的 CSS，应用于所有支持的网站 |
 | `user.js` | 你自己的 JavaScript，在所有支持的网站上运行 |
 
@@ -84,7 +98,11 @@
 - 在内嵌浏览器中使用 Google / Facebook 账号登录可能被拒绝，用二维码或手机号 / 邮箱登录更可靠。
 - 窗口不透明度目前仅支持 Windows。
 - 程序依赖各网站当前的页面结构，网站改版后手势或背景可能失效，需要等待程序更新。
-- Tauri 3 及其 CEF 运行时仍是 alpha 版本，可能存在不完善的地方。
+- 抖音无需账号即可观看：程序会打开推荐信息流，在隐藏网站菜单时隐藏登录提示（需要登录时请显示
+  网站菜单），并隐藏直播间。点赞需要账号，尚未验证。
+- Instagram Reels 必须登录后才能观看。这部分仍是实验性的，尚未用真实账号验证。
+- 在 Windows 的音量合成器中，程序的声音显示为“Microsoft Edge WebView2”。这是系统 WebView 的
+  工作方式，程序自身无法更改。
 
 从源码构建的方法和代码结构请参阅[英文 README](../README.md#build-from-source)。
 遇到问题请提交到 [Issues](https://github.com/needsleeps/need-reels/issues)。
