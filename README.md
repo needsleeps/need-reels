@@ -140,6 +140,7 @@ Use the mouse (click and drag) or touch.
   sheet over the clip instead of squeezing the player.
 - Blurred ambient backdrop drawn from the playing clip instead of flat grey bars.
 - Auto-play the next clip.
+- Skip sponsored clips on TikTok (on by default; can be turned off in Settings).
 - Profiles open in an overlay window, so the feed keeps its exact position.
 - Clips pause when the window is hidden to the tray.
 
@@ -220,7 +221,8 @@ only displays those websites and adds local controls on top. Your use of each si
 still subject to that site's terms.
 
 **Does it download videos or remove ads?**
-No. It shows the websites as they are and changes only the layout and controls.
+It does not download videos. On TikTok it can skip sponsored clips: this is on by default
+and can be turned off in Settings. Everything else on the sites is shown as it is.
 
 **Is my password safe?**
 You sign in on the real website inside the app. Need Reels does not read or store your

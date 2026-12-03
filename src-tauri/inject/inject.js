@@ -59,6 +59,7 @@
       dbl_like: true,
       hide_scrollbars: true,
       auto_next: false,
+      skip_ads: true,
       mute_alerts: true,
       language: 'auto',
       pins: [],
@@ -68,6 +69,47 @@
     },
     window.__NR_BOOT__ || {}
   );
+
+  // Sponsored clips (TikTok). The feed arrives as JSON in which every item carries an
+  // `isAd` flag: remember those ids and, while "skip sponsored clips" is on, drop them from
+  // the list before the site sees it. Anything that still reaches the feed is skipped by
+  // the watcher further down.
+  const AD_IDS = new Set();
+  if (PLATFORM === 'tiktok' && typeof window.fetch === 'function') {
+    const nativeFetch = window.fetch;
+    window.fetch = function (input) {
+      const pending = nativeFetch.apply(this, arguments);
+      let url = '';
+      try {
+        url = String((input && input.url) || input);
+      } catch (_) {}
+      if (!/\/api\/(?:prefetch\/)?recommend\/item_list/.test(url)) return pending;
+      return pending.then((res) => {
+        if (!res || !res.ok) return res;
+        return res
+          .clone()
+          .json()
+          .then((data) => {
+            const list = data && data.itemList;
+            if (!Array.isArray(list)) return res;
+            const ads = list.filter((it) => it && it.isAd);
+            for (const it of ads) AD_IDS.add(String(it.id));
+            if (!S.skip_ads || !ads.length || ads.length === list.length) return res;
+            data.itemList = list.filter((it) => !(it && it.isAd));
+            const out = new Response(JSON.stringify(data), {
+              status: res.status,
+              statusText: res.statusText,
+              headers: res.headers,
+            });
+            try {
+              Object.defineProperty(out, 'url', { value: res.url });
+            } catch (_) {}
+            return out;
+          })
+          .catch(() => res);
+      });
+    };
+  }
 
   // Alert sounds (notification, chat, tag ...) are played through <audio> elements or Web Audio
   // buffers, never through the clip's <video>. Facebook is the only supported site that has
@@ -195,10 +237,10 @@ html:not(.nr-notitle) #nr-bar .nr-move{display:none}
 #nr-modal input[type=range]{width:130px;accent-color:#fe2c55}
 #nr-modal .nr-val{width:38px;text-align:right;font-variant-numeric:tabular-nums}
 #nr-modal .nr-btns{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px}
-#nr-modal .nr-seg{display:flex;gap:6px;padding:8px 16px}
+#nr-modal .nr-seg{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px}
 #nr-modal .nr-select{flex:none;max-width:60%;height:34px;padding:0 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#2f2f2f;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 #nr-modal .nr-select option{background:#2f2f2f;color:#fff}
-#nr-modal .nr-seg .nr-btn{flex:1;text-align:center}
+#nr-modal .nr-seg .nr-btn{flex:1 1 auto;min-width:0;text-align:center}
 #nr-modal .nr-btn.nr-on{background:#fe2c55;color:#fff}
 #nr-modal .nr-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px}
 #nr-modal .nr-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:999px;
@@ -330,6 +372,12 @@ html.nr-fill [data-e2e="anchoring-player-column"]{padding:0!important}
 html.nr-fill #column-list-container{border-radius:0!important}
 /* the site keeps the feed at least 420px wide, which overflows narrow portrait windows */
 html.nr-fill main[id^="main-content"]{min-width:0!important;max-width:100vw!important}
+/* the sign-in dialog has a 550px-wide variant; keep it inside narrow windows */
+@media (max-width:560px){
+  #loginModalContentContainer{max-width:100vw!important;overflow-x:auto!important}
+  #loginContainer{max-width:100vw!important;min-width:0!important}
+  #loginContainer > div{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+}
 /* Comment panel: no black frame; on narrow (phone-like) windows it becomes a bottom sheet
    over the clip instead of squeezing the player. */
 html.nr-fill aside[class*="OneColumnSidebar"] section[class*="Comment"]{margin:0!important;border-radius:0!important;
@@ -683,7 +731,41 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
     if (now - lastStep < 350) return false;
     if (!P.step(dir)) return false;
     lastStep = now;
+    lastDir = dir < 0 ? -1 : 1;
     return true;
+  }
+
+  // Sponsored clips that still reach the TikTok feed (first page, other endpoints): move on
+  // in the direction the viewer was going. Recognised by the id recorded from the feed data,
+  // or by the "Sponsored" label the site puts on the clip.
+  let lastDir = 1;
+  const AD_LABEL = /^(sponsored|ad|promoted|สนับสนุน|ได้รับการสนับสนุน|โฆษณา|広告|スポンサー|プロモーション|광고|赞助|贊助|广告|廣告|được tài trợ|bersponsor|ditaja|gesponsert|anzeige|sponsorisé|patrocinado|publicidad|sponsorizzato|реклама|مُموَّل|ممول)$/i;
+  if (PLATFORM === 'tiktok') {
+    const skipped = new Set();
+    setInterval(() => {
+      if (!S.skip_ads || S.peek || !P.isFeed()) return;
+      const v = activeVideo();
+      const card = v && v.closest(ARTICLE);
+      if (!card) return;
+      const wrap = card.querySelector('[id^="xgwrapper-"]');
+      const id = wrap ? wrap.id.split('-').pop() : '';
+      const key = id || card.id;
+      if (!key || skipped.has(key)) return;
+      let ad = !!id && AD_IDS.has(id);
+      if (!ad) {
+        for (const el of card.querySelectorAll('span,div,p,a')) {
+          if (el.childElementCount) continue;
+          const t = (el.textContent || '').trim();
+          if (t.length > 1 && t.length < 24 && AD_LABEL.test(t)) {
+            ad = true;
+            break;
+          }
+        }
+      }
+      if (!ad) return;
+      // Marked as handled only once the feed really moved, so a refused step is retried.
+      if (step(lastDir)) skipped.add(key);
+    }, 600);
   }
 
   function openComments() {
@@ -1421,6 +1503,7 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
     card.append(el('div', 'nr-sec', T('Playback & view (all platforms)', 'การเล่นและมุมมอง (ใช้กับทุกแพลตฟอร์ม)')));
     card.append(
       toggleRow('auto_next', T('Auto-play next clip', 'เล่นคลิปถัดไปอัตโนมัติ')),
+      toggleRow('skip_ads', T('Skip sponsored clips', 'ข้ามคลิปโฆษณา'), T('TikTok only', 'เฉพาะ TikTok')),
       toggleRow('dbl_like', T('Double-click to like', 'ดับเบิลคลิกเพื่อกดหัวใจ')),
       toggleRow('hide_nav', T('Hide site menus', 'ซ่อนเมนูของเว็บ')),
       toggleRow('fill', T('Edge-to-edge player', 'คลิปและคอมเมนต์เต็มขอบ'), T('No padding or rounded frame', 'ไม่มีขอบดำและมุมโค้ง')),

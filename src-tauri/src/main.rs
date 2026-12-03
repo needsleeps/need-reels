@@ -680,6 +680,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         .item(&platform_menu)
         .separator()
         .item(&check("auto_next", "Auto-play next clip", s.auto_next)?)
+        .item(&check("skip_ads", "Skip sponsored clips (TikTok)", s.skip_ads)?)
         .item(&check("dbl_like", "Double-click to like", s.dbl_like)?)
         .item(&item("next", "Next clip")?)
         .item(&item("prev", "Previous clip")?)
