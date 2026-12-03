@@ -1,6 +1,6 @@
 {
   "name": "need-reels",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Lightweight desktop app for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin, built with Rust + Tauri",
   "license": "MIT",
