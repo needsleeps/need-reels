@@ -1,87 +1,170 @@
+<div align="center">
+
+<img src="../src-tauri/icons/128x128.png" width="96" height="96" alt="Need Reels のアイコン">
+
 # Need Reels
 
-[English](../README.md) | [ไทย](README.th.md) | **日本語** | [简体中文](README.zh-CN.md)
+**TikTok、YouTube Shorts、Facebook Reels、Instagram Reels、Douyin を見るための軽量デスクトップアプリ。**
 
-**TikTok**、**YouTube ショート**、**Facebook リール**、**Instagram リール**、**Douyin（抖音）**
-を見るための、小さくてカスタマイズ可能なデスクトップアプリです。Rust と
-[Tauri 2](https://tauri.app) で書かれ、OS に付属する WebView（Windows は WebView2、macOS は
-WKWebView、Linux は WebKitGTK）を使うため、ダウンロードは数 MB で済みます。
-MIT ライセンスのオープンソースです。
+ショート動画を専用の小さなウィンドウで見られます。スワイプ操作、常に最前面、
+クリック透過に対応し、表示言語は 30 種類。無料のオープンソースで、Windows、macOS、Linux で使えます。
 
-| ピン留めショートカット付きの縦型フィード | 設定画面（英語 / タイ語） |
+[![Latest release](https://img.shields.io/github/v/release/needsleeps/need-reels?label=release&color=00b8d4)](https://github.com/needsleeps/need-reels/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/needsleeps/need-reels/total?color=00b8d4)](https://github.com/needsleeps/need-reels/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/needsleeps/need-reels/release.yml?label=build)](https://github.com/needsleeps/need-reels/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/github/license/needsleeps/need-reels?color=2a2d34)](../LICENSE)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2a2d34)
+
+<!-- LANGS:START -->
+[English](../README.md) · [ไทย](README.th.md) · **日本語** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Bahasa Melayu](README.ms.md) · [Filipino](README.fil.md)<br>
+[हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Русский](README.ru.md)<br>
+[Українська](README.uk.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Română](README.ro.md) · [Magyar](README.hu.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md)
+<!-- LANGS:END -->
+
+### [⬇ 最新版をダウンロード](https://github.com/needsleeps/need-reels/releases/latest)
+
+</div>
+
+| 縦長フィードとピン留めしたショートカット | 設定 |
 | --- | --- |
-| ![縦型フィード](images/main.jpg) | ![設定画面](images/settings.jpg) |
+| ![縦長ウィンドウにショート動画のフィードを表示した Need Reels](images/main.jpg) | ![Need Reels の設定ダイアログ](images/settings.jpg) |
 
-> 非公式アプリです。TikTok/Douyin/ByteDance、Google/YouTube、Meta/Facebook/Instagram とは一切関係がなく、
-> 承認や支援も受けていません。本アプリは各サイトを表示し、その上にローカルの操作 UI を
-> 追加するだけです。各サイトの利用にはそれぞれの利用規約が適用されます。
+## 目次
 
-## インストール
+- [Need Reels を選ぶ理由](#need-reels-を選ぶ理由)
+- [ダウンロード](#ダウンロード)
+- [クイックスタート](#クイックスタート)
+- [ジェスチャー](#ジェスチャー)
+- [機能](#機能)
+- [対応サイト](#対応サイト)
+- [カスタマイズ](#カスタマイズ)
+- [よくある質問](#よくある質問)
+- [ソースからのビルドと開発への参加](#ソースからのビルドと開発への参加)
 
-[Releases](https://github.com/needsleeps/need-reels/releases) からダウンロードします。
+## Need Reels を選ぶ理由
 
-| システム | ファイル |
+- **小さなウィンドウひとつで 5 つのサイト。** TikTok、YouTube Shorts、Facebook Reels、Instagram
+  Reels、Douyin をワンクリックで切り替えられます。設定は全サイト共通です。
+- **作業やゲームの横に置いて使えます。** 縦長（スマホ風）レイアウト、常に最前面、
+  不透明度の調整、マウス操作がウィンドウを通り抜けるクリック透過に対応しています。
+- **動画だけを表示。** サイトのメニュー、サイドバー、スクロールバーは隠れます。
+  動画とコメントがウィンドウいっぱいに広がります。
+- **小さくて軽い。** ダウンロードは数メガバイトです。ブラウザを丸ごと同梱せず、
+  OS に入っている WebView を使います。
+- **自分好みに変えられます。** 独自の CSS と JavaScript、変更できるショートカットキー、MIT ライセンス。
+
+## ダウンロード
+
+お使いの OS 用のファイルを
+[最新リリース](https://github.com/needsleeps/need-reels/releases/latest)から入手してください。
+
+| OS | ファイル |
 | --- | --- |
-| Windows 10/11 (64 ビット) | `Need.Reels_x.y.z_x64-setup.exe`（または `.msi`） |
-| macOS（Apple シリコン） | `Need.Reels_x.y.z_aarch64.dmg` |
-| macOS（Intel） | `Need.Reels_x.y.z_x64.dmg` |
-| Linux (64 ビット) | `.AppImage`、`.deb`、`.rpm` |
+| Windows 10/11 (64-bit) | `Need.Reels_x.y.z_x64-setup.exe`（または `.msi`） |
+| macOS, Apple Silicon | `Need.Reels_x.y.z_aarch64.dmg` |
+| macOS, Intel | `Need.Reels_x.y.z_x64.dmg` |
+| Linux (64-bit) | `.AppImage`、`.deb` または `.rpm` |
 
-- 開発と動作確認は **Windows** で行っています。WebView2 ランタイムが必要です（Windows 11 には
-  標準で入っています。ない場合はインストーラーがダウンロードします）。
-- **macOS と Linux** のパッケージは自動ビルドされていますが、メンテナーによる実機での確認は
-  まだです。動作状況を報告していただけると助かります。
-- Linux で動画を再生するには、H.264/AAC 用の GStreamer コーデックが必要です（Debian/Ubuntu
-  では `gstreamer1.0-libav` と `gstreamer1.0-plugins-good` など）。
-- パッケージにはコード署名がないため、Windows SmartScreen が確認を求めることがあります。
-  macOS で「壊れている」と表示された場合は、`xattr -cr "/Applications/Need Reels.app"` を
+- **Windows** は、このアプリの開発とテストに使っている OS です。WebView2 ランタイムが必要ですが、
+  Windows 11 には最初から入っています。ない場合はインストーラーがダウンロードします。
+- **macOS と Linux** のパッケージは自動でビルドされていますが、メンテナーはまだ実機で
+  動かしていません。動いた点、動かなかった点を
+  [報告](https://github.com/needsleeps/need-reels/issues)してください。
+- **Linux** で動画を再生するには、H.264/AAC 用の GStreamer コーデックが必要です（Debian/Ubuntu なら
+  `gstreamer1.0-libav` と `gstreamer1.0-plugins-good` など）。
+- パッケージにはコード署名がありません。Windows SmartScreen が確認を求めることがあります。
+  macOS で「壊れている」と表示されたら、`xattr -cr "/Applications/Need Reels.app"` を
   一度実行してください。
-- アップデートはアプリ内で取得され、プロジェクトの署名鍵で検証されます。
-- バージョン 0.1.0 では TikTok と Douyin の動画を再生できません。0.1.1 以降をお使いください。
+- アップデートはアプリ内でダウンロードされ、プロジェクトの署名鍵で検証されます。
+- バージョン 0.1.0 では TikTok と Douyin の動画を再生できません。0.1.1 以降を使ってください。
 
-## 使い方
+## クイックスタート
 
-1. アプリを起動し、見たいサイトにサインインします（アプリは専用のブラウザープロファイルを
-   使用します）。
-2. 丸いフローティングボタンをクリックすると操作パネルが開きます。ドラッグで移動、
-   ダブルクリックで位置をリセットできます。
-3. **設定**（スライダーのアイコン）でプラットフォームの切り替え、各機能のオン・オフ、
-   フローティングボタンの横に置く**ピン留めショートカット**（最大 8 個。例：自動で次へ、
-   クリック透過）の選択ができます。
-4. 動画の上で上下にドラッグすると次 / 前の動画へ、ダブルクリックで「いいね」します。
+1. Need Reels をインストールして起動します。
+2. 見たいサイトにログインします。Douyin と YouTube Shorts はアカウントなしでも再生できます。
+   アプリは専用のブラウザプロファイルを使い、普段のブラウザとは分かれています。
+3. 丸いフローティングボタンをクリックすると、コントロールが開きます。ドラッグで移動できます。
+4. **設定**（スライダーのアイコン）を開くと、サイトの切り替え、言語の変更、機能のオン・オフができます。
+   フローティングボタンの横に並ぶ**ショートカットボタン**も、ここで 8 個までピン留めできます。
+5. 動画の上で上下にドラッグすると、次の動画や前の動画に移ります。ダブルクリックで「いいね」します。
 
-## ジェスチャー（マウスドラッグまたはタッチ）
+## ジェスチャー
+
+マウス（クリックしてドラッグ）でもタッチでも操作できます。
 
 | ジェスチャー | 動作 |
 | --- | --- |
 | 上 / 下にドラッグ | 次 / 前の動画 |
 | 中央 → 左 | サイトのメニューを隠す |
-| 左端 → 中央 | サイトのメニューを表示 |
+| 左端 → 中央 | サイトのメニューを表示する |
 | 中央 → 右 | 投稿者のプロフィールをオーバーレイで開く |
 | 右端 → 中央 | コメントを開く |
 | プロフィールのオーバーレイ内で左にスワイプ | オーバーレイを閉じる |
+| 動画をダブルクリック | いいね（取り消しはしません） |
 
 ## 機能
 
-- **5 つのプラットフォームを 1 つの設定で**: 操作パネル、設定画面、トレイから切り替え可能
-- **30 言語の設定画面**: システムの言語に従うか、自分で選べます（アラビア語、ペルシア語、
-  ヘブライ語は右から左の表示）
-- **ダブルクリックで「いいね」**（取り消しはしません）、ハートのアニメーション付き
-- **スクロールバーを非表示**（スクロール自体は通常どおり可能）
-- **横長または縦長（スマホ風）レイアウト**、ウィンドウサイズは別々に記憶
-- 再生中の動画から描画する**ぼかし背景**
-- **動画とコメントを端まで表示**。幅の狭いウィンドウではコメントが下からのシートになります
-- **プロフィールのオーバーレイ**: フィードの位置を保ったままプロフィールを開けます
-- **ピン留めショートカット**: 最大 8 個、縦または横に配置
-- **Facebook おやすみモード**: 通知音を消し、チャットタブやポップアップを隠します
-  （動画の音声はそのまま）
-- **トレイメニュー**: 表示 / 非表示、自動で次へ、常に最前面、タイトルバー非表示、
-  クリック透過、不透明度、縦長レイアウト、ナビゲーション、アップデート
-- **グローバルショートカット**: `Ctrl+Alt+Shift+X` クリック透過、`Ctrl+Alt+Shift+H`
-  表示 / 非表示（変更可能）
-- **タイトルバーなしでのウィンドウ移動**: 上端 22 px をドラッグ、操作パネルの移動ハンドルを
-  ドラッグ、または `Alt` を押しながら任意の場所をドラッグ
-- ウィンドウをトレイに隠すと動画は一時停止します
+**視聴**
+
+- ひとつのアプリで 5 つのサイト。コントロール、設定ダイアログ、トレイから切り替えられます。
+- 横長または縦長（スマホ風）レイアウト。それぞれのウィンドウサイズを別々に記憶します。
+- プレーヤーとコメントがウィンドウいっぱいに表示されます。幅の狭いウィンドウでは、コメントは
+  プレーヤーを押しつぶさず、動画の上に重なるボトムシートとして開きます。
+- 単色のグレーの帯の代わりに、再生中の動画から作ったぼかし背景を表示します。
+- 次の動画を自動再生。
+- プロフィールはオーバーレイウィンドウで開くので、フィードの位置はそのまま残ります。
+- ウィンドウをトレイに隠すと、動画は一時停止します。
+
+**ウィンドウ**
+
+- 常に最前面、タイトルバーを隠す、不透明度の調整（Windows）、クリック透過。
+- タイトルバーなしでもウィンドウを動かせます。上端 22 px の帯か、フローティング
+  コントロールのハンドルをドラッグします。`Alt` を押しながらなら、どこでもドラッグできます。
+- グローバルショートカットキー：`Ctrl+Alt+Shift+X` でクリック透過、`Ctrl+Alt+Shift+H` で表示/非表示
+  （どちらも変更できます）。
+- トレイメニューから、すべてのスイッチ、ページ移動、アップデートの確認が使えます。
+
+**インターフェース**
+
+- 丸いフローティングコントロールは好きな場所に置けます。位置は記憶されます。
+- フローティングボタンの横に、ショートカットボタンを 8 個までピン留めできます。縦並びと横並びを選べます。
+- 設定ダイアログは **30 言語**に対応。システムの言語に合わせることも、自分で選ぶこともできます。
+  アラビア語、ペルシア語、ヘブライ語では右から左のレイアウトになります。
+- スクロールバーは隠れますが、ページは普通にスクロールできます。
+- Facebook の「おやすみモード」：通知音をミュートし、チャットのタブとポップアップを
+  隠します。動画の音はそのまま聞こえます。
+
+**オープンで安全**
+
+- GitHub Releases から、署名付きの自動アップデートを受け取ります。
+- 動画サイトがアプリ内で呼び出せるのは、検証済みのコマンド 1 つだけです。
+  ファイルやアップデーターなど、ほかのものには手が届きません。
+- このプロジェクトのアカウントは不要です。アクセス解析はなく、アプリが広告を追加することもありません。
+
+<details>
+<summary><b>表示言語（30）</b></summary>
+
+English, ไทย, 日本語, 简体中文, 繁體中文, 한국어, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu,
+Filipino, हिन्दी, বাংলা, Español, Português, Français, Italiano, Deutsch, Nederlands,
+Svenska, Русский, Українська, Polski, Čeština, Română, Magyar, Ελληνικά, Türkçe, العربية,
+فارسی, עברית.
+
+翻訳の多くは機械翻訳を利用したもので、ネイティブスピーカーの確認を受けていません。
+修正は歓迎します。ファイルは `src-tauri/inject/locales/` にあります。
+
+</details>
+
+## 対応サイト
+
+| サイト | 視聴にアカウントが必要か | 状況 |
+| --- | --- | --- |
+| TikTok | あったほうがよい | Windows でテスト済み |
+| YouTube Shorts | 不要 | Windows でテスト済み |
+| Douyin (抖音) | 不要 | Windows でテスト済み（ログアウト状態） |
+| Facebook Reels | 必要 | 対応。現在のバージョンでは再テストしていません |
+| Instagram Reels | 必要 | 実験的。アカウントでの確認はまだです |
+
+いいね、コメント、フォローには、必ずそのサイトへのログインが必要です。
 
 ## カスタマイズ
 
@@ -89,36 +172,58 @@ MIT ライセンスのオープンソースです。
 
 | ファイル | 用途 |
 | --- | --- |
-| `settings.json` | すべての設定。ショートカット、サイズ、`ambient_fps`、プラットフォームごとの開始ページ (`start_urls`)、Windows 用の追加 WebView2 スイッチ (`webview_args`) を含みます |
-| `user.css` | 対応サイトすべてに適用される独自の CSS |
-| `user.js` | 対応サイトすべてで実行される独自の JavaScript |
+| `settings.json` | すべての設定項目。ショートカットキー、サイズ、`ambient_fps`、サイトごとの開始ページ（`start_urls`）、Windows 用の追加 WebView2 スイッチ（`webview_args`）も含みます |
+| `user.css` | 自分用の CSS。対応しているすべてのサイトに適用されます |
+| `user.js` | 自分用の JavaScript。対応しているすべてのサイトで実行されます |
 
-編集後はアプリを再起動してください。`user.css` の例:
+これらのファイルを編集したら、アプリを再起動してください。`user.css` の例：
 
 ```css
-:root { --nr-sheet-height: 75vh; }                         /* コメントシートの高さ */
-#nr-bar button { background: rgba(254, 44, 85, .85); }     /* 操作ボタンの色を変更 */
+:root { --nr-sheet-height: 75vh; }                         /* height of the comment bottom sheet */
+#nr-bar button { background: rgba(254, 44, 85, .85); }     /* recolour the floating controls */
 ```
 
-## 注意事項
+## よくある質問
 
-- 「いいね」、コメント、フォローには各サイトへのサインインが必要です。Facebook リールは
-  サインインしないと視聴できません。
-- 組み込みブラウザーでは Google / Facebook アカウントでのサインインが拒否されることが
-  あります。QR コードや電話番号 / メールでのサインインが確実です。
-- ウィンドウの不透明度は現在 Windows のみ対応です。
-- 各サイトの現在のページ構造に依存しているため、サイトのデザイン変更によりジェスチャーや
-  背景が動かなくなることがあります。
-- Douyin はアカウントなしで視聴できます。アプリはおすすめフィードを開き、サイトのメニューを
-  隠している間はログインの案内を非表示にし（ログインするときはメニューを表示します）、
-  ライブ配信も非表示にします。「いいね」にはアカウントが必要で、動作は未確認です。
-- Instagram リールはサインインが必要です。この部分は実験的で、実際のアカウントでは未確認です。
-- Windows の音量ミキサーでは、アプリの音声は「Microsoft Edge WebView2」と表示されます。
-  OS の WebView を使っているためで、アプリ側では変更できません。
+**これは公式アプリですか？**
+いいえ。Need Reels は独立したオープンソースプロジェクトです。TikTok/Douyin/ByteDance、
+Google/YouTube、Meta/Facebook/Instagram とは提携しておらず、承認や支援も受けていません。
+これらのウェブサイトを表示し、その上にローカルの操作ボタンを追加しているだけです。
+各サイトの利用には、そのサイトの利用規約がそのまま適用されます。
 
-ソースからのビルド方法とコード構成は[英語版 README](../README.md#build-from-source)
-をご覧ください。不具合は [Issues](https://github.com/needsleeps/need-reels/issues) へお願いします。
+**動画のダウンロードや広告の削除はできますか？**
+いいえ。ウェブサイトをそのまま表示し、レイアウトと操作部分だけを変えています。
+
+**パスワードは安全ですか？**
+ログインは、アプリ内に表示された本物のウェブサイトで行います。Need Reels はパスワードを
+読み取らず、保存もしません。セッションは、お使いのパソコンにあるアプリ専用のブラウザプロファイルに残ります。
+
+**Google や Facebook でのログインが拒否されます。どうすればいいですか？**
+一部のサイトは、埋め込みブラウザではこれらのボタンを受け付けません。QR コードか、
+電話番号 / メールアドレスでログインしてください。
+
+**Windows の音量ミキサーに「Microsoft Edge WebView2」と表示されるのはなぜですか？**
+アプリはシステムの WebView で動画を再生するため、Windows がその名前で音声を表示します。
+アプリ側から名前を変えることはできません。
+
+**Linux で動画が再生されません。**
+GStreamer の H.264/AAC コーデックをインストールしてください（[ダウンロード](#ダウンロード)を参照）。
+
+**ジェスチャーや背景が動かなくなりました。**
+各サイトへの対応は、現在のページ構造に合わせて作られています。サイトのデザインが変わると、
+アプリが更新されるまで一部の機能が動かなくなることがあります。そのときは
+[Issue を作成](https://github.com/needsleeps/need-reels/issues)してください。
+
+## ソースからのビルドと開発への参加
+
+ビルド手順、コードの構成、リリースの手順は
+[英語版 README](../README.md#build-from-source) にあります。
+
+- 問題を見つけたら、[Issue を作成](https://github.com/needsleeps/need-reels/issues)して、
+  どのサイト、どの OS、どのバージョンのアプリかを書いてください。
+- 翻訳を直したいときは、`src-tauri/inject/locales/` にある自分の言語のファイルを編集してください。
+- Need Reels が役に立ったら、GitHub で ⭐ を付けてもらえると、ほかの人が見つけやすくなります。
 
 ## ライセンス
 
-MIT
+[MIT](../LICENSE)

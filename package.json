@@ -2,8 +2,27 @@
   "name": "need-reels",
   "version": "0.1.2",
   "private": true,
-  "description": "Lightweight, customizable desktop shell for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin, built with Rust + Tauri",
+  "description": "Lightweight desktop app for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin, built with Rust + Tauri",
   "license": "MIT",
+  "homepage": "https://github.com/needsleeps/need-reels",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/needsleeps/need-reels.git"
+  },
+  "bugs": {
+    "url": "https://github.com/needsleeps/need-reels/issues"
+  },
+  "keywords": [
+    "tiktok",
+    "youtube-shorts",
+    "facebook-reels",
+    "instagram-reels",
+    "douyin",
+    "short-video",
+    "desktop",
+    "tauri",
+    "rust"
+  ],
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
