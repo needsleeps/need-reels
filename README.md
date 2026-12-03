@@ -289,7 +289,7 @@ next/previous, comments, like, creator link, plus its CSS), its host in
 
 1. Bump `version` in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`.
 2. Run the **Release** workflow by hand (Actions tab). It builds the Windows, macOS and
-   Linux packages, signs the update files with the `TAURI_SIGNING_PRIVATE_KEY` repository
+   Linux packages in parallel, signs the update files with the `TAURI_SIGNING_PRIVATE_KEY` repository
    secret and collects everything, including `latest.json`, in a draft release.
 3. Test an installer from the draft, then publish it. The in-app updater reads
    `releases/latest/download/latest.json`.

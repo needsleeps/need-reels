@@ -3,6 +3,10 @@ name: Release
 # Builds the installers for every OS and attaches them, together with the signed
 # updater manifest (latest.json), to a draft GitHub release named after the version in
 # src-tauri/tauri.conf.json. Publish the draft by hand after testing an installer.
+#
+# The jobs do not wait for each other: hosted macOS runners can queue for a long time, so
+# the release may be published as soon as the Windows and Linux files are tested. A macOS
+# job that finishes later adds its files and its entries in latest.json to that release.
 # Started by hand only: publishing the draft creates the vX.Y.Z tag, and a tag trigger would
 # rebuild and replace the files that were just tested.
 on:
@@ -31,7 +35,6 @@ jobs:
       - run: cargo test --manifest-path src-tauri/Cargo.toml
 
   build:
-    needs: test
     strategy:
       fail-fast: false
       matrix:
