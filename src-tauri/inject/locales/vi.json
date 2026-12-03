@@ -58,5 +58,9 @@
   "Language": "Ngôn ngữ",
   "Auto": "Tự động",
   "Skip sponsored clips": "Bỏ qua clip quảng cáo",
-  "TikTok only": "Chỉ TikTok"
+  "TikTok only": "Chỉ TikTok",
+  "Checking for updates...": "Đang kiểm tra bản cập nhật...",
+  "Downloading update": "Đang tải bản cập nhật",
+  "You have the latest version": "Bạn đang dùng phiên bản mới nhất",
+  "Update check failed": "Kiểm tra cập nhật thất bại"
 }

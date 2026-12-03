@@ -58,5 +58,9 @@
   "Language": "Jazyk",
   "Auto": "Automaticky",
   "Skip sponsored clips": "Přeskakovat sponzorované klipy",
-  "TikTok only": "Pouze TikTok"
+  "TikTok only": "Pouze TikTok",
+  "Checking for updates...": "Hledání aktualizací...",
+  "Downloading update": "Stahování aktualizace",
+  "You have the latest version": "Máte nejnovější verzi",
+  "Update check failed": "Kontrola aktualizací se nezdařila"
 }

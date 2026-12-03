@@ -58,5 +58,9 @@
   "Language": "Γλώσσα",
   "Auto": "Αυτόματα",
   "Skip sponsored clips": "Παράλειψη χορηγούμενων κλιπ",
-  "TikTok only": "Μόνο TikTok"
+  "TikTok only": "Μόνο TikTok",
+  "Checking for updates...": "Έλεγχος για ενημερώσεις...",
+  "Downloading update": "Λήψη ενημέρωσης",
+  "You have the latest version": "Έχετε την πιο πρόσφατη έκδοση",
+  "Update check failed": "Ο έλεγχος ενημερώσεων απέτυχε"
 }

@@ -58,5 +58,9 @@
   "Language": "Nyelv",
   "Auto": "Automatikus",
   "Skip sponsored clips": "Szponzorált klipek kihagyása",
-  "TikTok only": "Csak TikTok"
+  "TikTok only": "Csak TikTok",
+  "Checking for updates...": "Frissítések keresése...",
+  "Downloading update": "Frissítés letöltése",
+  "You have the latest version": "A legújabb verziót használod",
+  "Update check failed": "A frissítések keresése nem sikerült"
 }

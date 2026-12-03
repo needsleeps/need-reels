@@ -58,5 +58,9 @@
   "Language": "Wika",
   "Auto": "Awtomatiko",
   "Skip sponsored clips": "Laktawan ang mga sponsored na clip",
-  "TikTok only": "TikTok lang"
+  "TikTok only": "TikTok lang",
+  "Checking for updates...": "Tinitingnan kung may update...",
+  "Downloading update": "Dina-download ang update",
+  "You have the latest version": "Nasa iyo na ang pinakabagong bersyon",
+  "Update check failed": "Nabigo ang pagtingin ng update"
 }

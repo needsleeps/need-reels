@@ -58,5 +58,9 @@
   "Language": "Bahasa",
   "Auto": "Automatik",
   "Skip sponsored clips": "Langkau klip tajaan",
-  "TikTok only": "TikTok sahaja"
+  "TikTok only": "TikTok sahaja",
+  "Checking for updates...": "Menyemak kemas kini...",
+  "Downloading update": "Memuat turun kemas kini",
+  "You have the latest version": "Anda mempunyai versi terkini",
+  "Update check failed": "Semakan kemas kini gagal"
 }

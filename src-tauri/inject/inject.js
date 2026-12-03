@@ -250,6 +250,8 @@ html:not(.nr-notitle) #nr-bar .nr-move{display:none}
 #nr-modal .nr-chip.nr-on{background:#fe2c55;color:#fff}
 #nr-modal .nr-chip b{min-width:16px;height:16px;border-radius:8px;background:rgba(0,0,0,.28);font-size:11px;line-height:16px;text-align:center}
 #nr-modal .nr-note{padding:2px 16px 0;font-size:12px;color:rgba(255,255,255,.5)}
+#nr-modal .nr-upd{padding:0 16px 10px;color:rgba(255,255,255,.75);overflow-wrap:anywhere}
+#nr-modal .nr-upd.nr-bad{color:#ff8a8a}
 #nr-drag{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;cursor:move;display:none}
 html.nr-notitle #nr-drag{display:block}
 #nr-drag:hover{background:linear-gradient(rgba(255,255,255,.14),transparent)}
@@ -1417,6 +1419,22 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
     return row(label, hint, b);
   }
 
+  // Result of "Check for updates", shown under the buttons. The app reports progress
+  // through window.__NR__.updateStatus.
+  let updNote = null;
+  function updateStatus(kind, detail) {
+    if (!updNote || !updNote.isConnected) return;
+    const text = {
+      checking: T('Checking for updates...', 'กำลังตรวจหาอัปเดต...'),
+      downloading: T('Downloading update', 'กำลังดาวน์โหลดอัปเดต') + (detail ? ' v' + detail : '') + '...',
+      latest: T('You have the latest version', 'เป็นเวอร์ชันล่าสุดแล้ว'),
+      failed: T('Update check failed', 'ตรวจหาอัปเดตไม่สำเร็จ') + (detail ? ': ' + detail : ''),
+    }[kind];
+    updNote.textContent = text || '';
+    updNote.hidden = !text;
+    updNote.classList.toggle('nr-bad', kind === 'failed');
+  }
+
   function actionButton(label, fn, cls) {
     const b = el('button', 'nr-btn' + (cls ? ' ' + cls : ''), label);
     b.type = 'button';
@@ -1609,7 +1627,10 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
     card.append(toggleRow('auto_update', T('Update automatically', 'อัปเดตอัตโนมัติ')));
     const btns = el('div', 'nr-btns');
     btns.append(
-      actionButton(T('Check for updates', 'ตรวจหาอัปเดต'), () => send('action', 'update')),
+      actionButton(T('Check for updates', 'ตรวจหาอัปเดต'), () => {
+        updateStatus('checking');
+        send('action', 'update');
+      }),
       actionButton(T('Open settings folder', 'เปิดโฟลเดอร์ตั้งค่า'), () => send('action', 'config')),
       actionButton(T('Reset button position', 'รีเซ็ตตำแหน่งปุ่มลอย'), () => {
         try { localStorage.removeItem(POS_KEY); } catch (_) {}
@@ -1618,6 +1639,10 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
       actionButton(T('Quit Need Reels', 'ออกจาก Need Reels'), () => send('action', 'quit'), 'nr-danger')
     );
     card.append(btns);
+    updNote = el('div', 'nr-note nr-upd');
+    updNote.setAttribute('role', 'status');
+    updNote.hidden = true;
+    card.append(updNote);
 
     modal.append(card);
     root.appendChild(modal);
@@ -1680,6 +1705,7 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
     comments: openComments,
     apply,
     settings: () => openSettings(),
+    updateStatus,
     state: () => Object.assign({}, S),
     // Diagnostics: what the adapter currently finds on the page.
     info() {

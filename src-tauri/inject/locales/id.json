@@ -58,5 +58,9 @@
   "Language": "Bahasa",
   "Auto": "Otomatis",
   "Skip sponsored clips": "Lewati klip bersponsor",
-  "TikTok only": "Hanya TikTok"
+  "TikTok only": "Hanya TikTok",
+  "Checking for updates...": "Memeriksa pembaruan...",
+  "Downloading update": "Mengunduh pembaruan",
+  "You have the latest version": "Anda sudah memakai versi terbaru",
+  "Update check failed": "Gagal memeriksa pembaruan"
 }

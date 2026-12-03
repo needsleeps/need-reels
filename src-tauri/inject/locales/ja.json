@@ -58,5 +58,9 @@
   "Language": "言語",
   "Auto": "自動",
   "Skip sponsored clips": "広告クリップをスキップ",
-  "TikTok only": "TikTok のみ"
+  "TikTok only": "TikTok のみ",
+  "Checking for updates...": "アップデートを確認中...",
+  "Downloading update": "アップデートをダウンロード中",
+  "You have the latest version": "最新バージョンです",
+  "Update check failed": "アップデートの確認に失敗しました"
 }

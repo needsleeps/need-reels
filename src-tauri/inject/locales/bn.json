@@ -58,5 +58,9 @@
   "Language": "ভাষা",
   "Auto": "স্বয়ংক্রিয়",
   "Skip sponsored clips": "স্পনসর করা ক্লিপ বাদ দিন",
-  "TikTok only": "শুধু TikTok"
+  "TikTok only": "শুধু TikTok",
+  "Checking for updates...": "আপডেট খোঁজা হচ্ছে...",
+  "Downloading update": "আপডেট ডাউনলোড হচ্ছে",
+  "You have the latest version": "আপনার কাছে সর্বশেষ সংস্করণ আছে",
+  "Update check failed": "আপডেট খোঁজা ব্যর্থ হয়েছে"
 }

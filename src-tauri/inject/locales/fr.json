@@ -58,5 +58,9 @@
   "Language": "Langue",
   "Auto": "Automatique",
   "Skip sponsored clips": "Passer les clips sponsorisés",
-  "TikTok only": "TikTok uniquement"
+  "TikTok only": "TikTok uniquement",
+  "Checking for updates...": "Recherche de mises à jour...",
+  "Downloading update": "Téléchargement de la mise à jour",
+  "You have the latest version": "Vous avez la dernière version",
+  "Update check failed": "Échec de la recherche de mises à jour"
 }

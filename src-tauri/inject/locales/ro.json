@@ -58,5 +58,9 @@
   "Language": "Limbă",
   "Auto": "Automat",
   "Skip sponsored clips": "Sari peste clipurile sponsorizate",
-  "TikTok only": "Doar TikTok"
+  "TikTok only": "Doar TikTok",
+  "Checking for updates...": "Se caută actualizări...",
+  "Downloading update": "Se descarcă actualizarea",
+  "You have the latest version": "Ai cea mai recentă versiune",
+  "Update check failed": "Căutarea actualizărilor a eșuat"
 }

@@ -58,5 +58,9 @@
   "Language": "Sprache",
   "Auto": "Automatisch",
   "Skip sponsored clips": "Gesponserte Clips überspringen",
-  "TikTok only": "Nur TikTok"
+  "TikTok only": "Nur TikTok",
+  "Checking for updates...": "Suche nach Updates...",
+  "Downloading update": "Update wird heruntergeladen",
+  "You have the latest version": "Du hast die neueste Version",
+  "Update check failed": "Updateprüfung fehlgeschlagen"
 }

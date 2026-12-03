@@ -58,5 +58,9 @@
   "Language": "Язык",
   "Auto": "Авто",
   "Skip sponsored clips": "Пропускать рекламные клипы",
-  "TikTok only": "Только TikTok"
+  "TikTok only": "Только TikTok",
+  "Checking for updates...": "Проверка обновлений...",
+  "Downloading update": "Загрузка обновления",
+  "You have the latest version": "У вас последняя версия",
+  "Update check failed": "Не удалось проверить обновления"
 }

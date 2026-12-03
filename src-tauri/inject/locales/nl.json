@@ -58,5 +58,9 @@
   "Language": "Taal",
   "Auto": "Automatisch",
   "Skip sponsored clips": "Gesponsorde clips overslaan",
-  "TikTok only": "Alleen TikTok"
+  "TikTok only": "Alleen TikTok",
+  "Checking for updates...": "Zoeken naar updates...",
+  "Downloading update": "Update downloaden",
+  "You have the latest version": "Je hebt de nieuwste versie",
+  "Update check failed": "Zoeken naar updates mislukt"
 }

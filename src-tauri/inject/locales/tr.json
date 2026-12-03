@@ -58,5 +58,9 @@
   "Language": "Dil",
   "Auto": "Otomatik",
   "Skip sponsored clips": "Sponsorlu klipleri atla",
-  "TikTok only": "Yalnızca TikTok"
+  "TikTok only": "Yalnızca TikTok",
+  "Checking for updates...": "Güncellemeler denetleniyor...",
+  "Downloading update": "Güncelleme indiriliyor",
+  "You have the latest version": "En son sürümü kullanıyorsunuz",
+  "Update check failed": "Güncelleme denetimi başarısız oldu"
 }

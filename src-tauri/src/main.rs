@@ -569,35 +569,59 @@ fn tooltip(app: &AppHandle, text: &str) {
     }
 }
 
-/// Checks GitHub Releases for a signed update. A manual check restarts into the new
-/// version; the background check installs silently and applies on the next start.
+/// Shows the result of a manual check in the settings panel (and nowhere if it is closed).
+fn update_status(app: &AppHandle, kind: &str, detail: &str) {
+    let js = format!(
+        "window.__NR__&&window.__NR__.updateStatus&&window.__NR__.updateStatus({},{})",
+        serde_json::Value::from(kind),
+        serde_json::Value::from(detail)
+    );
+    eval(app, MAIN, &js);
+}
+
+/// Checks GitHub Releases for a signed update. A manual check reports its progress to the
+/// settings panel and restarts into the new version. The background check is silent; on
+/// Windows the installer closes the app and opens it again, elsewhere the update applies
+/// on the next start.
 async fn run_update(app: AppHandle, manual: bool) {
     use tauri_plugin_updater::UpdaterExt;
+    let report = |kind: &str, detail: &str| {
+        if manual {
+            update_status(&app, kind, detail);
+        }
+    };
     if manual {
         tooltip(&app, "Need Reels - checking for updates...");
     }
-    let result = match app.updater() {
+    report("checking", "");
+    let result = match app.updater_builder().timeout(std::time::Duration::from_secs(30)).build() {
         Ok(updater) => updater.check().await,
         Err(e) => Err(e),
     };
     match result {
         Ok(Some(update)) => {
             tooltip(&app, &format!("Need Reels - downloading {}...", update.version));
+            report("downloading", &update.version);
             match update.download_and_install(|_, _| {}, || {}).await {
                 Ok(()) if manual => app.restart(),
                 Ok(()) => tooltip(&app, "Need Reels - update installed, restart to apply"),
-                Err(e) => tooltip(&app, &format!("Need Reels - update failed: {e}")),
+                Err(e) => {
+                    tooltip(&app, &format!("Need Reels - update failed: {e}"));
+                    report("failed", &e.to_string());
+                }
             }
         }
         Ok(None) => {
             if manual {
                 tooltip(&app, "Need Reels - up to date");
             }
+            report("latest", "");
         }
         Err(e) => {
             if manual {
                 tooltip(&app, &format!("Need Reels - update check failed: {e}"));
             }
+            report("failed", &e.to_string());
         }
     }
 }

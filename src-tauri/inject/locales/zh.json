@@ -58,5 +58,9 @@
   "Language": "语言",
   "Auto": "自动",
   "Skip sponsored clips": "跳过广告视频",
-  "TikTok only": "仅限 TikTok"
+  "TikTok only": "仅限 TikTok",
+  "Checking for updates...": "正在检查更新...",
+  "Downloading update": "正在下载更新",
+  "You have the latest version": "已是最新版本",
+  "Update check failed": "检查更新失败"
 }

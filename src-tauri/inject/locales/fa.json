@@ -58,5 +58,9 @@
   "Language": "زبان",
   "Auto": "خودکار",
   "Skip sponsored clips": "رد کردن کلیپ‌های تبلیغاتی",
-  "TikTok only": "فقط TikTok"
+  "TikTok only": "فقط TikTok",
+  "Checking for updates...": "در حال بررسی به‌روزرسانی...",
+  "Downloading update": "در حال دانلود به‌روزرسانی",
+  "You have the latest version": "شما آخرین نسخه را دارید",
+  "Update check failed": "بررسی به‌روزرسانی ناموفق بود"
 }

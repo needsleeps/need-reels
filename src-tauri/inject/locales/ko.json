@@ -58,5 +58,9 @@
   "Language": "언어",
   "Auto": "자동",
   "Skip sponsored clips": "광고 클립 건너뛰기",
-  "TikTok only": "TikTok 전용"
+  "TikTok only": "TikTok 전용",
+  "Checking for updates...": "업데이트 확인 중...",
+  "Downloading update": "업데이트 다운로드 중",
+  "You have the latest version": "최신 버전입니다",
+  "Update check failed": "업데이트 확인 실패"
 }
