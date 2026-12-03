@@ -1,5 +1,7 @@
 # Need Reels
 
+**English** | [ไทย](docs/README.th.md) | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md)
+
 A small, customizable desktop shell for **TikTok**, **YouTube Shorts** and **Facebook
 Reels**, written in Rust with [Tauri 3 (alpha)](https://tauri.app) on its CEF runtime. It
 ships its own Chromium, so it behaves the same everywhere and shows up as **Need Reels**
@@ -85,7 +87,7 @@ Restart the app after editing these files. Example `user.css`:
 
 Download from [Releases](https://github.com/needsleeps/need-reels/releases):
 
-- **Windows 10/11 x64**: `-setup.exe` installer (about 150 MB, Chromium included).
+- **Windows 10/11 x64**: `-setup.exe` installer (about 126 MB, Chromium included).
   Updates are downloaded in-app and verified with the project's signing key.
 - **macOS / Linux**: no prebuilt packages yet. The code is cross-platform but has only
   been built and tested on Windows; build from source and please report results.
