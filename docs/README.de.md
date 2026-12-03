@@ -150,6 +150,8 @@ Benutze die Maus (klicken und ziehen) oder den Touchscreen.
   als Leiste von unten über dem Clip, statt den Player zusammenzudrücken.
 - Unscharfer Ambient-Hintergrund aus dem laufenden Clip statt einfarbiger grauer Balken.
 - Nächsten Clip automatisch abspielen.
+- Gesponserte Clips auf TikTok überspringen (standardmäßig aktiviert; lässt sich in den
+  Einstellungen ausschalten).
 - Profile öffnen sich in einem Overlay-Fenster, sodass der Feed genau an seiner Stelle
   bleibt.
 - Clips pausieren, wenn das Fenster in den Infobereich minimiert wird.
@@ -237,8 +239,9 @@ Bedienelemente darüber. Für deine Nutzung jeder Seite gelten weiterhin deren
 Nutzungsbedingungen.
 
 **Lädt die App Videos herunter oder entfernt sie Werbung?**
-Nein. Sie zeigt die Websites so, wie sie sind, und ändert nur das Layout und die
-Bedienelemente.
+Sie lädt keine Videos herunter. Auf TikTok kann sie gesponserte Clips überspringen: Das ist
+standardmäßig aktiviert und lässt sich in den Einstellungen ausschalten. Alles andere auf den
+Websites wird so angezeigt, wie es ist.
 
 **Ist mein Passwort sicher?**
 Du meldest dich in der App auf der echten Website an. Need Reels liest und speichert dein

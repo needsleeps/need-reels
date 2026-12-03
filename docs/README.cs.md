@@ -139,6 +139,7 @@ Použijte myš (kliknout a táhnout) nebo dotyk.
   přes klip a přehrávač nezmenšují.
 - Rozmazané pozadí z právě přehrávaného klipu místo šedých pruhů.
 - Automatické přehrání dalšího klipu.
+- Přeskakování sponzorovaných klipů na síti TikTok (ve výchozím stavu zapnuto; lze vypnout v Nastavení).
 - Profily se otevírají v překryvném okně, takže seznam videí zůstane přesně tam, kde byl.
 - Klipy se pozastaví, když je okno skryté v oznamovací oblasti.
 
@@ -219,7 +220,8 @@ nesponzorují. Aplikace jen zobrazuje jejich weby a přidává k nim místní ov
 každého webu dál platí jeho podmínky.
 
 **Stahuje aplikace videa nebo odstraňuje reklamy?**
-Ne. Zobrazuje weby tak, jak jsou, a mění jen rozložení a ovládání.
+Aplikace videa nestahuje. Na síti TikTok umí přeskakovat sponzorované klipy: tato funkce je ve výchozím
+stavu zapnutá a lze ji vypnout v Nastavení. Všechno ostatní se na webech zobrazuje tak, jak je.
 
 **Je moje heslo v bezpečí?**
 Přihlašujete se na skutečném webu uvnitř aplikace. Need Reels vaše heslo nečte ani

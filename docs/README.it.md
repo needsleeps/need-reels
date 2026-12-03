@@ -149,6 +149,8 @@ Usa il mouse (clic e trascinamento) o il tocco.
 - Sfondo ambientale sfocato ricavato dalla clip in riproduzione, al posto delle barre
   grigie uniformi.
 - Riproduzione automatica della clip successiva.
+- Salto delle clip sponsorizzate su TikTok (attivo per impostazione predefinita; si può
+  disattivare in Impostazioni).
 - I profili si aprono in una finestra sovrapposta, così il feed resta esattamente dov'era.
 - Le clip vanno in pausa quando la finestra viene nascosta nell'area di notifica.
 
@@ -235,7 +237,9 @@ sponsorizzato da loro. Si limita a mostrare quei siti web e ad aggiungere sopra 
 controlli locali. L'uso di ciascun sito resta soggetto ai termini di quel sito.
 
 **Scarica i video o rimuove la pubblicità?**
-No. Mostra i siti web così come sono e cambia solo il layout e i controlli.
+Non scarica i video. Su TikTok può saltare le clip sponsorizzate: l'opzione è attiva per
+impostazione predefinita e si può disattivare in Impostazioni. Tutto il resto dei siti è
+mostrato così com'è.
 
 **La mia password è al sicuro?**
 Accedi sul sito web vero, dentro l'app. Need Reels non legge e non salva la tua password;

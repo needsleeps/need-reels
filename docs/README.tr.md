@@ -139,6 +139,7 @@ Fareyi (tıklayıp sürükleyerek) veya dokunmayı kullanın.
   klibin üzerinde alttan açılan bir panel olarak görünür.
 - Düz gri şeritler yerine, oynatılan klipten üretilen bulanık bir arka plan.
 - Sonraki klibi otomatik oynatma.
+- TikTok'ta sponsorlu klipleri atlama (varsayılan olarak açık; Ayarlar'dan kapatılabilir).
 - Profiller bir katman penceresinde açılır, böylece akıştaki yeriniz aynen korunur.
 - Pencere sistem tepsisine gizlendiğinde klipler duraklatılır.
 
@@ -219,7 +220,8 @@ desteklenmemiştir. Yalnızca bu web sitelerini gösterir ve üzerlerine yerel d
 Her siteyi kullanımınız yine o sitenin koşullarına tabidir.
 
 **Video indiriyor veya reklamları kaldırıyor mu?**
-Hayır. Web sitelerini olduğu gibi gösterir, yalnızca düzeni ve denetimleri değiştirir.
+Video indirmez. TikTok'ta sponsorlu klipleri atlayabilir: bu özellik varsayılan olarak açıktır ve
+Ayarlar'dan kapatılabilir. Sitelerdeki diğer her şey olduğu gibi gösterilir.
 
 **Parolam güvende mi?**
 Uygulamanın içinde gerçek web sitesinde oturum açarsınız. Need Reels parolanızı okumaz ve

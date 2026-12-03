@@ -139,6 +139,7 @@ Używaj myszy (kliknij i przeciągnij) albo dotyku.
   nad klipem, zamiast ściskać odtwarzacz.
 - Rozmyte tło z odtwarzanego klipu zamiast szarych pasów.
 - Autoodtwarzanie następnego klipu.
+- Pomijanie sponsorowanych klipów w serwisie TikTok (domyślnie włączone; można wyłączyć w Ustawieniach).
 - Profile otwierają się w nakładce, więc lista filmów zostaje dokładnie w tym samym miejscu.
 - Klipy zatrzymują się, gdy okno jest schowane do zasobnika.
 
@@ -219,7 +220,8 @@ Aplikacja tylko wyświetla te strony i dodaje do nich lokalne sterowanie. Korzys
 serwisu nadal podlega jego regulaminowi.
 
 **Czy aplikacja pobiera filmy albo usuwa reklamy?**
-Nie. Pokazuje strony takie, jakie są, i zmienia tylko układ i sterowanie.
+Aplikacja nie pobiera filmów. W serwisie TikTok może pomijać sponsorowane klipy: ta opcja jest domyślnie
+włączona i można ją wyłączyć w Ustawieniach. Wszystko inne na stronach jest pokazywane tak, jak jest.
 
 **Czy moje hasło jest bezpieczne?**
 Logujesz się na prawdziwej stronie wewnątrz aplikacji. Need Reels nie odczytuje ani nie zapisuje

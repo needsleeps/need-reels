@@ -139,6 +139,7 @@ Folosește mouse-ul (clic și tragere) sau atingerea.
   panou de jos, peste clip, în loc să înghesuie playerul.
 - Fundal estompat luat din clipul redat, în locul benzilor gri.
 - Redarea automată a clipului următor.
+- Omiterea clipurilor sponsorizate de pe TikTok (activată implicit; poate fi dezactivată din Setări).
 - Profilurile se deschid într-o fereastră suprapusă, așa că feedul rămâne exact unde era.
 - Clipurile se pun pe pauză când fereastra este ascunsă în bara de sistem.
 
@@ -219,7 +220,8 @@ Aplicația doar afișează aceste site-uri și adaugă comenzi locale peste ele.
 site rămâne supusă termenilor acelui site.
 
 **Descarcă videoclipuri sau elimină reclamele?**
-Nu. Afișează site-urile așa cum sunt și schimbă doar aspectul și comenzile.
+Nu descarcă videoclipuri. Pe TikTok poate sări peste clipurile sponsorizate: opțiunea este activată
+implicit și poate fi dezactivată din Setări. Tot restul de pe site-uri este afișat așa cum este.
 
 **Parola mea este în siguranță?**
 Te conectezi pe site-ul real, în interiorul aplicației. Need Reels nu îți citește și nu îți

@@ -139,6 +139,7 @@ Gamitin ang mouse (i-click at i-drag) o touch.
   bilang bottom sheet sa ibabaw ng clip sa halip na ipitin ang player.
 - Malabong ambient na backdrop na galing sa nagpe-play na clip sa halip na mga plain na gray na bar.
 - Auto-play ng susunod na clip.
+- Nilalaktawan ang mga sponsored na clip sa TikTok (naka-on bilang default; puwedeng i-off sa Mga Setting).
 - Bumubukas ang mga profile sa isang overlay window, kaya hindi nagbabago ang puwesto mo sa feed.
 - Napo-pause ang mga clip kapag nakatago ang window sa tray.
 
@@ -219,7 +220,8 @@ Ipinapakita lang nito ang mga website na iyon at nagdadagdag ng mga lokal na kon
 Saklaw pa rin ng mga tuntunin ng bawat site ang paggamit mo rito.
 
 **Nagda-download ba ito ng mga video o nag-aalis ng mga ad?**
-Hindi. Ipinapakita nito ang mga website kung ano talaga sila at layout at mga kontrol lang ang binabago.
+Hindi ito nagda-download ng mga video. Sa TikTok, kaya nitong laktawan ang mga sponsored na clip: naka-on
+ito bilang default at puwedeng i-off sa Mga Setting. Ang iba pang nasa mga site ay ipinapakita kung ano talaga sila.
 
 **Ligtas ba ang password ko?**
 Nagsa-sign in ka sa totoong website sa loob ng app. Hindi binabasa o iniimbak ng Need Reels ang

@@ -139,6 +139,7 @@ Använd musen (klicka och dra) eller pekskärm.
   panel nedifrån över klippet i stället för att tränga ihop spelaren.
 - Suddig stämningsbakgrund som hämtas från klippet som spelas, i stället för grå fält.
 - Spela nästa klipp automatiskt.
+- Hoppa över sponsrade klipp på TikTok (på som standard; kan stängas av i Inställningar).
 - Profiler öppnas i ett överlägg, så flödet ligger kvar exakt där du var.
 - Klipp pausas när fönstret är dolt i systemfältet.
 
@@ -219,7 +220,8 @@ visar bara de webbplatserna och lägger till lokala kontroller ovanpå. Varje we
 villkor gäller fortfarande när du använder den.
 
 **Laddar appen ned videor eller tar bort reklam?**
-Nej. Den visar webbplatserna som de är och ändrar bara layouten och kontrollerna.
+Den laddar inte ned videor. På TikTok kan den hoppa över sponsrade klipp: det är på som standard
+och kan stängas av i Inställningar. Allt annat på webbplatserna visas som det är.
 
 **Är mitt lösenord säkert?**
 Du loggar in på den riktiga webbplatsen inne i appen. Need Reels läser inte och sparar inte ditt

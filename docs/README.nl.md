@@ -148,6 +148,7 @@ Gebruik de muis (klikken en slepen) of het aanraakscherm.
 - Vervaagde sfeerachtergrond op basis van de clip die speelt, in plaats van egale grijze
   balken.
 - De volgende clip automatisch afspelen.
+- Gesponsorde clips op TikTok overslaan (standaard aan; uit te zetten in Instellingen).
 - Profielen openen in een overlayvenster, zodat de feed precies op zijn plek blijft.
 - Clips pauzeren wanneer het venster naar het systeemvak wordt verborgen.
 
@@ -231,8 +232,9 @@ bedieningsknoppen overheen. Voor je gebruik van elke site gelden nog steeds de v
 van die site.
 
 **Downloadt de app video's of haalt hij advertenties weg?**
-Nee. De app toont de websites zoals ze zijn en verandert alleen de indeling en de
-bediening.
+De app downloadt geen video's. Op TikTok kan de app gesponsorde clips overslaan: dat staat
+standaard aan en is uit te zetten in Instellingen. Al het andere op de sites wordt getoond
+zoals het is.
 
 **Is mijn wachtwoord veilig?**
 Je logt in op de echte website, binnen de app. Need Reels leest of bewaart je wachtwoord

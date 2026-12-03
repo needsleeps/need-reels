@@ -139,6 +139,7 @@ Gunakan mouse (klik lalu seret) atau sentuhan.
   bawah di atas klip, sehingga pemutar tidak terhimpit.
 - Latar belakang buram yang diambil dari klip yang sedang diputar, bukan bilah abu-abu polos.
 - Putar otomatis klip berikutnya.
+- Lewati klip bersponsor di TikTok (aktif secara default; bisa dimatikan di Pengaturan).
 - Profil terbuka di jendela overlay, sehingga posisi feed tidak berubah.
 - Klip dijeda saat jendela disembunyikan ke baki sistem.
 
@@ -219,7 +220,8 @@ Meta/Facebook/Instagram. Aplikasi ini hanya menampilkan situs-situs tersebut dan
 kontrol lokal di atasnya. Penggunaan setiap situs tetap tunduk pada ketentuan situs itu.
 
 **Apakah aplikasi ini mengunduh video atau menghapus iklan?**
-Tidak. Aplikasi menampilkan situs apa adanya dan hanya mengubah tata letak dan kontrol.
+Aplikasi tidak mengunduh video. Di TikTok, aplikasi bisa melewati klip bersponsor: fitur ini aktif
+secara default dan bisa dimatikan di Pengaturan. Selain itu, situs ditampilkan apa adanya.
 
 **Apakah kata sandi saya aman?**
 Anda masuk di situs asli di dalam aplikasi. Need Reels tidak membaca atau menyimpan kata sandi

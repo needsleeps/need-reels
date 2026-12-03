@@ -149,6 +149,8 @@ Use o mouse (clicar e arrastar) ou o toque.
 - Fundo ambiente desfocado, gerado a partir do clipe em reprodução, no lugar de barras
   cinza lisas.
 - Reprodução automática do próximo clipe.
+- Pula clipes patrocinados no TikTok (ativado por padrão; pode ser desativado em
+  Configurações).
 - Os perfis abrem em uma janela sobreposta, então o feed fica exatamente onde estava.
 - Os clipes pausam quando a janela é ocultada na bandeja.
 
@@ -232,7 +234,8 @@ Meta/Facebook/Instagram. Ele apenas exibe esses sites e adiciona controles locai
 O uso de cada site continua sujeito aos termos daquele site.
 
 **Ele baixa vídeos ou remove anúncios?**
-Não. Ele mostra os sites como eles são e muda apenas o layout e os controles.
+Ele não baixa vídeos. No TikTok, ele pode pular clipes patrocinados: isso vem ativado por padrão e
+pode ser desativado em Configurações. Todo o resto dos sites é mostrado como é.
 
 **Minha senha está segura?**
 Você faz login no site verdadeiro, dentro do aplicativo. O Need Reels não lê nem guarda a

@@ -149,6 +149,8 @@ Usa el ratón (clic y arrastrar) o la pantalla táctil.
 - Fondo ambiental difuminado tomado del clip que se reproduce, en lugar de barras grises
   lisas.
 - Reproducción automática del siguiente clip.
+- Omisión de los clips patrocinados en TikTok (activada por defecto; se puede desactivar en
+  Ajustes).
 - Los perfiles se abren en una ventana superpuesta, así el feed conserva su posición
   exacta.
 - Los clips se pausan cuando la ventana se oculta en la bandeja.
@@ -232,7 +234,8 @@ respaldo o patrocinio. Solo muestra esos sitios web y añade controles locales e
 uso que hagas de cada sitio sigue sujeto a las condiciones de ese sitio.
 
 **¿Descarga vídeos o quita anuncios?**
-No. Muestra los sitios web tal como son y solo cambia el diseño y los controles.
+No descarga vídeos. En TikTok puede saltar los clips patrocinados: esta opción está activada por
+defecto y se puede desactivar en Ajustes. Todo lo demás de los sitios se muestra tal como es.
 
 **¿Está segura mi contraseña?**
 Inicias sesión en el sitio web real dentro de la aplicación. Need Reels no lee ni guarda tu

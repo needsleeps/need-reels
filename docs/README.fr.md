@@ -153,6 +153,8 @@ Utilisez la souris (cliquer et faire glisser) ou l'écran tactile.
 - Fond d'ambiance flouté tiré du clip en cours de lecture, à la place de bandes grises
   unies.
 - Lecture automatique du clip suivant.
+- Passe les clips sponsorisés sur TikTok (activé par défaut ; désactivable dans les
+  Paramètres).
 - Les profils s'ouvrent dans une fenêtre superposée : le fil reste exactement où il était.
 - Les clips se mettent en pause quand la fenêtre est réduite dans la zone de notification.
 
@@ -239,8 +241,9 @@ locales par-dessus. Votre utilisation de chaque site reste soumise aux condition
 site.
 
 **Est-ce qu'elle télécharge les vidéos ou supprime les publicités ?**
-Non. Elle affiche les sites tels qu'ils sont et ne change que la mise en page et les
-commandes.
+Elle ne télécharge pas les vidéos. Sur TikTok, elle peut passer les clips sponsorisés : cette
+option est activée par défaut et peut être désactivée dans les Paramètres. Tout le reste des
+sites est affiché tel quel.
 
 **Mon mot de passe est-il en sécurité ?**
 Vous vous connectez sur le vrai site web, dans l'application. Need Reels ne lit pas et

@@ -139,6 +139,7 @@ Dùng chuột (nhấp và kéo) hoặc chạm.
   trượt lên từ đáy, đè lên clip chứ không bóp nhỏ trình phát.
 - Nền mờ lấy từ clip đang phát, thay cho các dải xám đơn điệu.
 - Tự phát clip tiếp theo.
+- Bỏ qua clip được tài trợ trên TikTok (bật sẵn theo mặc định; có thể tắt trong Cài đặt).
 - Trang cá nhân mở trong cửa sổ lớp phủ nên bảng tin giữ nguyên vị trí.
 - Clip tạm dừng khi cửa sổ được ẩn xuống khay hệ thống.
 
@@ -219,7 +220,8 @@ và không được tài trợ bởi TikTok/Douyin/ByteDance, Google/YouTube hay
 mỗi trang, bạn vẫn phải tuân theo điều khoản của trang đó.
 
 **Ứng dụng có tải video hay chặn quảng cáo không?**
-Không. Ứng dụng hiển thị trang web như vốn có, chỉ đổi bố cục và các nút điều khiển.
+Ứng dụng không tải video. Trên TikTok, ứng dụng có thể bỏ qua clip được tài trợ: tính năng này bật sẵn
+theo mặc định và có thể tắt trong Cài đặt. Mọi thứ khác trên các trang web được hiển thị như vốn có.
 
 **Mật khẩu của tôi có an toàn không?**
 Bạn đăng nhập trên chính trang web thật, mở bên trong ứng dụng. Need Reels không đọc và không lưu

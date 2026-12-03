@@ -139,6 +139,7 @@ Gunakan tetikus (klik dan seret) atau sentuhan.
   bawah di atas klip, jadi pemain tidak terhimpit.
 - Latar belakang kabur yang diambil daripada klip yang sedang dimainkan, bukan bar kelabu kosong.
 - Main automatik klip seterusnya.
+- Langkau klip tajaan di TikTok (dihidupkan secara lalai; boleh dimatikan dalam Tetapan).
 - Profil dibuka dalam tetingkap tindanan, jadi kedudukan suapan tidak berubah.
 - Klip dijeda apabila tetingkap disembunyikan ke dulang sistem.
 
@@ -219,7 +220,8 @@ Meta/Facebook/Instagram. Aplikasi ini hanya memaparkan laman-laman tersebut dan 
 kawalan setempat di atasnya. Penggunaan setiap laman masih tertakluk kepada terma laman itu.
 
 **Adakah aplikasi ini memuat turun video atau membuang iklan?**
-Tidak. Aplikasi memaparkan laman seadanya dan hanya mengubah susun atur dan kawalan.
+Aplikasi tidak memuat turun video. Di TikTok, aplikasi boleh melangkau klip tajaan: ciri ini dihidupkan
+secara lalai dan boleh dimatikan dalam Tetapan. Selain itu, laman dipaparkan seadanya.
 
 **Adakah kata laluan saya selamat?**
 Anda log masuk di laman sebenar dalam aplikasi. Need Reels tidak membaca atau menyimpan kata

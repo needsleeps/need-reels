@@ -145,6 +145,7 @@ Használhatod az egeret (kattintás és húzás) vagy az érintést.
   felcsúszó panelként nyílnak meg a klip fölött, és nem nyomják össze a lejátszót.
 - Egyszínű szürke sávok helyett elmosott háttér, amely az éppen játszott klipből készül.
 - A következő klip automatikus lejátszása.
+- A szponzorált klipek átugrása a TikTokon (alapértelmezés szerint be van kapcsolva; a Beállítások ablakban kikapcsolható).
 - A profilok felugró ablakban nyílnak meg, így a hírfolyam pontosan ott marad, ahol volt.
 - A klipek megállnak, amikor az ablakot a rendszertálcára rejted.
 
@@ -226,7 +227,8 @@ vezérlőket tesz rájuk. Az egyes oldalak használatára továbbra is az adott 
 feltételei érvényesek.
 
 **Letölt videókat vagy eltávolítja a hirdetéseket?**
-Nem. Úgy mutatja a weboldalakat, ahogy vannak, és csak az elrendezést és a vezérlőket változtatja meg.
+Videókat nem tölt le. A TikTokon át tudja ugrani a szponzorált klipeket: ez alapértelmezés szerint be van
+kapcsolva, és a Beállítások ablakban kikapcsolható. Minden mást úgy mutat a weboldalakon, ahogy van.
 
 **Biztonságban van a jelszavam?**
 Az alkalmazáson belül a valódi weboldalon jelentkezel be. A Need Reels nem olvassa ki és
