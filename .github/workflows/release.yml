@@ -7,6 +7,8 @@ name: Release
 # The jobs do not wait for each other: hosted macOS runners can queue for a long time, so
 # the release may be published as soon as the Windows and Linux files are tested. A macOS
 # job that finishes later adds its files and its entries in latest.json to that release.
+# latest.json is rebuilt from the signature files on the release by
+# .github/scripts/update-manifest.mjs, so it is correct whichever job finishes last.
 # Started by hand only: publishing the draft creates the vX.Y.Z tag, and a tag trigger would
 # rebuild and replace the files that were just tested.
 on:
@@ -91,7 +93,14 @@ jobs:
           releaseBody: See the README for installation notes.
           releaseDraft: true
           prerelease: false
-          updaterJsonPreferNsis: true
-          # jobs update latest.json at the same time; retry instead of failing the job
+          # latest.json is written by the next step: the action patches the file in place,
+          # and jobs that finish together then overwrite or delete each other's copy
+          includeUpdaterJson: false
           retryAttempts: 3
           args: ${{ matrix.args }}
+
+      - name: Update the updater manifest (latest.json)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/update-manifest.mjs "v$(node -p "require('./src-tauri/tauri.conf.json').version")"

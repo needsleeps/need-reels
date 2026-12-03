@@ -1,6 +1,6 @@
 [package]
 name = "need-reels"
-version = "0.1.3"
+version = "0.1.4"
 description = "Lightweight, customizable desktop shell for TikTok, YouTube Shorts, Facebook Reels, Instagram Reels and Douyin"
 authors = ["NeedSleep"]
 license = "MIT"
