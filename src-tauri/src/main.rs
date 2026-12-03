@@ -441,12 +441,14 @@ async fn nr_event(app: AppHandle, window: WebviewWindow, kind: String, value: Op
             *app.state::<AppState>().ct_rect.lock().unwrap() = ok.then(|| (n[0], n[1], n[2], n[3]));
         }
         // The page edits the pinned shortcut buttons; the list is validated in `sanitize`.
-        "pins" | "pins_side" => {
+        "pins" | "pins_side" | "language" => {
             let st = app.state::<AppState>();
             let s = {
                 let mut s = st.settings.lock().unwrap();
                 if kind == "pins" {
                     s.pins = value.split(',').filter(|p| !p.is_empty()).map(str::to_string).collect();
+                } else if kind == "language" {
+                    s.language = value.clone();
                 } else {
                     s.pins_side = value.clone();
                 }

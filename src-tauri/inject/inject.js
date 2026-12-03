@@ -38,6 +38,7 @@
       hide_scrollbars: true,
       auto_next: false,
       mute_alerts: true,
+      language: 'auto',
       pins: [],
       pins_side: 'vertical',
       hide_titlebar: false,
@@ -786,6 +787,140 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     bell: 'M6.5 16.5V11a5.5 5.5 0 0 1 9.4-3.9 M17.5 12v4.5h-11 M10.5 19.5h3 M4 4l16 16',
   };
   const SVG = 'http://www.w3.org/2000/svg';
+  // UI language follows the system language. English is the key; Thai is written inline at
+  // each call, other languages live in I18N. A missing entry falls back to English.
+  const I18N = {
+    ja: {
+      'Need Reels controls - click to open, drag to move, double-click to reset': 'Need Reels の操作パネル - クリックで開く、ドラッグで移動、ダブルクリックでリセット',
+      'Close and return to the feed': '閉じてフィードに戻る',
+      'Back': '戻る',
+      'Forward': '進む',
+      'Reload': '再読み込み',
+      'Settings': '設定',
+      'Drag to move the window': 'ドラッグしてウィンドウを移動',
+      'Show / hide the side menu': 'サイドメニューを表示 / 非表示',
+      'Portrait / landscape': '縦長 / 横長',
+      'Auto-play next': '自動で次へ',
+      'Click-through': 'クリック透過',
+      'Always on top': '常に最前面',
+      'Hide title bar': 'タイトルバーを隠す',
+      'Hide site menus': 'サイトのメニューを隠す',
+      'Portrait layout': '縦長レイアウト',
+      'Ambient backdrop': 'ぼかし背景',
+      'Edge-to-edge': '端まで表示',
+      'Double-click like': 'ダブルクリックでいいね',
+      'Gestures': 'ジェスチャー',
+      'Hide scrollbars': 'スクロールバーを隠す',
+      'FB do not disturb': 'FB おやすみモード',
+      'Next clip': '次の動画',
+      'Previous clip': '前の動画',
+      'Comments': 'コメント',
+      'Need Reels settings': 'Need Reels の設定',
+      'Close': '閉じる',
+      'Platform': 'プラットフォーム',
+      'Playback & view (all platforms)': '再生と表示（全プラットフォーム共通）',
+      'Auto-play next clip': '次の動画を自動再生',
+      'Double-click to like': 'ダブルクリックでいいね',
+      'Edge-to-edge player': '動画とコメントを端まで表示',
+      'No padding or rounded frame': '余白や角丸の枠なし',
+      'Blurred ambient backdrop': '動画のぼかし背景',
+      'Pages still scroll normally': 'ページは通常どおりスクロールできます',
+      'Swipe / drag gestures': 'スワイプ / ドラッグ操作',
+      'Facebook: do not disturb': 'Facebook: おやすみモード',
+      'No alert sounds, chat tabs / windows or notification pop-ups; clips keep their sound': '通知音、チャットタブ / ウィンドウ、通知ポップアップをオフにします。動画の音声はそのままです',
+      'Shortcut buttons beside the menu button': 'メニューボタン横のショートカット',
+      'Pick up to 8; they appear in the order you pick them.': '最大 8 個まで。選んだ順に並びます。',
+      'Above / below': '上下に並べる',
+      'Left / right': '左右に並べる',
+      'Window': 'ウィンドウ',
+      'Portrait (phone) layout': '縦長（スマホ風）レイアウト',
+      'Move with the top strip or Alt + drag': '上端のバーまたは Alt + ドラッグで移動',
+      'Window opacity': 'ウィンドウの不透明度',
+      'Opacity': '不透明度',
+      'Turn off again with ': '解除するには ',
+      ', the tray, or the click-through shortcut button': '、トレイ、またはクリック透過のショートカットボタン',
+      'Close button hides to tray': '閉じるボタンでトレイに隠す',
+      'Show / hide: ': '表示 / 非表示: ',
+      'App': 'アプリ',
+      'Update automatically': '自動アップデート',
+      'Check for updates': 'アップデートを確認',
+      'Open settings folder': '設定フォルダーを開く',
+      'Reset button position': 'ボタンの位置をリセット',
+      'Quit Need Reels': 'Need Reels を終了',
+      'Language': '言語',
+      'Auto': '自動',
+    },
+    zh: {
+      'Need Reels controls - click to open, drag to move, double-click to reset': 'Need Reels 控制栏 - 点击打开，拖动移动，双击重置',
+      'Close and return to the feed': '关闭并返回信息流',
+      'Back': '后退',
+      'Forward': '前进',
+      'Reload': '刷新',
+      'Settings': '设置',
+      'Drag to move the window': '拖动以移动窗口',
+      'Show / hide the side menu': '显示 / 隐藏侧边菜单',
+      'Portrait / landscape': '竖屏 / 横屏',
+      'Auto-play next': '自动播放下一个',
+      'Click-through': '点击穿透',
+      'Always on top': '窗口置顶',
+      'Hide title bar': '隐藏标题栏',
+      'Hide site menus': '隐藏网站菜单',
+      'Portrait layout': '竖屏布局',
+      'Ambient backdrop': '模糊背景',
+      'Edge-to-edge': '铺满窗口',
+      'Double-click like': '双击点赞',
+      'Gestures': '手势',
+      'Hide scrollbars': '隐藏滚动条',
+      'FB do not disturb': 'FB 免打扰',
+      'Next clip': '下一个视频',
+      'Previous clip': '上一个视频',
+      'Comments': '评论',
+      'Need Reels settings': 'Need Reels 设置',
+      'Close': '关闭',
+      'Platform': '平台',
+      'Playback & view (all platforms)': '播放与显示（适用于所有平台）',
+      'Auto-play next clip': '自动播放下一个视频',
+      'Double-click to like': '双击点赞',
+      'Edge-to-edge player': '视频和评论铺满窗口',
+      'No padding or rounded frame': '没有留白和圆角边框',
+      'Blurred ambient backdrop': '视频模糊背景',
+      'Pages still scroll normally': '页面仍可正常滚动',
+      'Swipe / drag gestures': '滑动 / 拖动手势',
+      'Facebook: do not disturb': 'Facebook：免打扰',
+      'No alert sounds, chat tabs / windows or notification pop-ups; clips keep their sound': '关闭提示音，隐藏聊天标签 / 窗口和通知弹窗；视频声音不受影响',
+      'Shortcut buttons beside the menu button': '菜单按钮旁的快捷按钮',
+      'Pick up to 8; they appear in the order you pick them.': '最多选择 8 个，按选择顺序排列。',
+      'Above / below': '上下排列',
+      'Left / right': '左右排列',
+      'Window': '窗口',
+      'Portrait (phone) layout': '竖屏（手机样式）布局',
+      'Move with the top strip or Alt + drag': '拖动顶部区域或按住 Alt 拖动来移动',
+      'Window opacity': '窗口不透明度',
+      'Opacity': '不透明度',
+      'Turn off again with ': '关闭方法：',
+      ', the tray, or the click-through shortcut button': '、托盘，或点击穿透快捷按钮',
+      'Close button hides to tray': '关闭按钮隐藏到托盘',
+      'Show / hide: ': '显示 / 隐藏：',
+      'App': '应用',
+      'Update automatically': '自动更新',
+      'Check for updates': '检查更新',
+      'Open settings folder': '打开配置文件夹',
+      'Reset button position': '重置按钮位置',
+      'Quit Need Reels': '退出 Need Reels',
+      'Language': '语言',
+      'Auto': '自动',
+    },
+  };
+  // A choice made in this window wins until restart (the boot settings are fixed per window).
+  const LANG_NAMES = { auto: 'Auto', en: 'English', th: 'ไทย', ja: '日本語', zh: '中文' };
+  let langPick = null;
+  try {
+    langPick = sessionStorage.getItem('nr-lang');
+  } catch (e) {}
+  const LANG_SET = LANG_NAMES[langPick] ? langPick : LANG_NAMES[S.language] ? S.language : 'auto';
+  const LANG = LANG_SET === 'auto' ? (navigator.language || 'en').toLowerCase().split('-')[0] : LANG_SET;
+  const T = (en, th) => (LANG === 'th' && th ? th : (I18N[LANG] && I18N[LANG][en]) || en);
+
   const PLATFORMS = { tiktok: 'TikTok', youtube: 'YouTube Shorts', facebook: 'Facebook Reels' };
   const POS_KEY = 'needreels.bar.pos';
   const OPEN_KEY = 'needreels.bar.open';
@@ -869,19 +1004,19 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
 
     bar = document.createElement('div');
     bar.id = 'nr-bar';
-    const handle = button('menu', 'Need Reels controls - click to open, drag to move, double-click to reset', null, 'nr-handle');
+    const handle = button('menu', T('Need Reels controls - click to open, drag to move, double-click to reset', 'แถบควบคุม Need Reels - คลิกเพื่อเปิด ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต'), null, 'nr-handle');
     const items = document.createElement('div');
     items.className = 'nr-items';
     if (S.peek) {
       items.append(
-        button('close', 'Close and return to the feed', () => send('close_peek')),
-        button('back', 'Back', () => history.back()),
-        button('forward', 'Forward', () => history.forward()),
-        button('reload', 'Reload', () => location.reload()),
-        button('settings', 'Settings', () => openSettings())
+        button('close', T('Close and return to the feed', 'ปิดและกลับไปที่ฟีด'), () => send('close_peek')),
+        button('back', T('Back', 'ย้อนกลับ'), () => history.back()),
+        button('forward', T('Forward', 'ไปข้างหน้า'), () => history.forward()),
+        button('reload', T('Reload', 'โหลดใหม่'), () => location.reload()),
+        button('settings', T('Settings', 'ตั้งค่า'), () => openSettings())
       );
     } else {
-      const mover = button('move', 'Drag to move the window', null, 'nr-move');
+      const mover = button('move', T('Drag to move the window', 'ลากเพื่อย้ายหน้าต่าง'), null, 'nr-move');
       mover.addEventListener('pointerdown', (e) => {
         if (e.button === 0) {
           e.preventDefault();
@@ -889,12 +1024,12 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
         }
       });
       items.append(
-        button('sidebar', 'Show / hide the side menu', () => setNav(!S.hide_nav, true)),
-        button('back', 'Back', () => history.back()),
-        button('forward', 'Forward', () => history.forward()),
-        button('reload', 'Reload', () => location.reload()),
-        button('rotate', 'Portrait / landscape', () => send('toggle', 'portrait')),
-        button('settings', 'Settings', () => openSettings()),
+        button('sidebar', T('Show / hide the side menu', 'แสดง / ซ่อนเมนูด้านข้าง'), () => setNav(!S.hide_nav, true)),
+        button('back', T('Back', 'ย้อนกลับ'), () => history.back()),
+        button('forward', T('Forward', 'ไปข้างหน้า'), () => history.forward()),
+        button('reload', T('Reload', 'โหลดใหม่'), () => location.reload()),
+        button('rotate', T('Portrait / landscape', 'แนวตั้ง / แนวนอน'), () => send('toggle', 'portrait')),
+        button('settings', T('Settings', 'ตั้งค่า'), () => openSettings()),
         mover
       );
     }
@@ -987,8 +1122,6 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
   addEventListener('resize', placeBar);
 
   // ---------------------------------------------------------------- settings dialog
-  const TH = (navigator.language || '').toLowerCase().startsWith('th');
-  const T = (en, th) => (TH ? th : en);
   // Everything that can be pinned next to the menu button. `flag` entries are on/off settings
   // (lit while on); the others run once. Keep the ids in step with PIN_IDS on the Rust side.
   const PINS = {
@@ -1278,6 +1411,21 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     );
 
     card.append(el('div', 'nr-sec', T('App', 'แอป')));
+    card.append(el('div', 'nr-note', T('Language', 'ภาษา')));
+    const langSeg = el('div', 'nr-seg');
+    for (const code of Object.keys(LANG_NAMES)) {
+      const b = actionButton(code === 'auto' ? T('Auto', 'อัตโนมัติ') : LANG_NAMES[code], () => {
+        if (code === LANG_SET) return;
+        try {
+          sessionStorage.setItem('nr-lang', code);
+        } catch (e) {}
+        send('language', code);
+        setTimeout(() => location.reload(), 150);
+      });
+      b.classList.toggle('nr-on', code === LANG_SET);
+      langSeg.append(b);
+    }
+    card.append(langSeg);
     card.append(toggleRow('auto_update', T('Update automatically', 'อัปเดตอัตโนมัติ')));
     const btns = el('div', 'nr-btns');
     btns.append(

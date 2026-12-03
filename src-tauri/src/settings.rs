@@ -35,6 +35,8 @@ pub struct Settings {
     pub pins: Vec<String>,
     /// Where those buttons go: "vertical" (above / below) or "horizontal" (beside).
     pub pins_side: String,
+    /// UI language: "auto" (follow the system) or one of `LANGUAGES`.
+    pub language: String,
     pub close_to_tray: bool,
     pub auto_update: bool,
     pub shortcut_click_through: String,
@@ -86,6 +88,7 @@ impl Default for Settings {
             mute_alerts: true,
             pins: Vec::new(),
             pins_side: "vertical".into(),
+            language: "auto".into(),
             close_to_tray: true,
             auto_update: true,
             shortcut_click_through: "ctrl+alt+shift+x".into(),
@@ -136,6 +139,8 @@ pub const PIN_IDS: &[&str] = &[
     "reload",
     "settings",
 ];
+/// Accepted values of `language`.
+pub const LANGUAGES: &[&str] = &["auto", "en", "th", "ja", "zh"];
 pub const MAX_PINS: usize = 8;
 
 impl Settings {
@@ -175,6 +180,9 @@ impl Settings {
         self.pins = seen;
         if self.pins_side != "horizontal" {
             self.pins_side = "vertical".into();
+        }
+        if !LANGUAGES.contains(&self.language.as_str()) {
+            self.language = "auto".into();
         }
         let defaults = StartUrls::default();
         for (name, url, default) in [
@@ -221,6 +229,7 @@ impl Settings {
             "mute_alerts": self.mute_alerts,
             "pins": self.pins,
             "pins_side": self.pins_side,
+            "language": self.language,
             "platform": self.platform,
             "auto_next": self.auto_next,
             "hide_titlebar": self.hide_titlebar,
@@ -314,6 +323,14 @@ mod tests {
         assert!(s.ambient, "missing keys use defaults");
         assert_eq!(s.pins, ["auto_next", "reload"], "unknown and duplicate pins dropped");
         assert_eq!(s.pins_side, "vertical", "unknown side rejected");
+        assert_eq!(s.language, "auto", "missing language defaults to auto");
+        let mut l = s.clone();
+        l.language = "klingon".into();
+        l.sanitize();
+        assert_eq!(l.language, "auto", "unknown language rejected");
+        l.language = "ja".into();
+        l.sanitize();
+        assert_eq!(l.language, "ja");
 
         let mut changed = s.clone();
         *changed.flag_mut("hide_nav").unwrap() = true;

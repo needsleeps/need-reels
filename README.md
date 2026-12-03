@@ -7,7 +7,7 @@ Reels**, written in Rust with [Tauri 3 (alpha)](https://tauri.app) on its CEF ru
 ships its own Chromium, so it behaves the same everywhere and shows up as **Need Reels**
 (not as a browser) in the system volume mixer. Open source under the MIT license.
 
-| Portrait feed with pinned shortcuts | Settings (English / Thai) |
+| Portrait feed with pinned shortcuts | Settings |
 | --- | --- |
 | ![Portrait feed](docs/images/main.jpg) | ![Settings dialog](docs/images/settings.jpg) |
 
@@ -56,7 +56,7 @@ ships its own Chromium, so it behaves the same everywhere and shows up as **Need
   bar is hidden. Click to open, drag to put them anywhere (the position is remembered),
   double-click to reset.
 - **In-app settings dialog** (floating controls → sliders icon, or tray → *Settings…*):
-  every switch plus an opacity slider, without touching the tray. English and Thai.
+  every switch plus an opacity slider, without touching the tray. The interface follows the system language or your choice: English, Thai, Japanese or Simplified Chinese.
 - **Tray menu**: show/hide, auto-play next clip, always on top, hide title bar,
   click-through, opacity, portrait layout, navigation, updates.
 - **Global shortcuts**: `Ctrl+Alt+Shift+X` click-through, `Ctrl+Alt+Shift+H` show/hide
