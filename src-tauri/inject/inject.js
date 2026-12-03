@@ -737,9 +737,9 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
 
   // Sponsored clips that still reach the TikTok feed (first page, other endpoints): move on
   // in the direction the viewer was going. Recognised by the id recorded from the feed data,
-  // or by the "Sponsored" label the site puts on the clip.
+  // or by the "Sponsored" chip the site puts on the clip.
   let lastDir = 1;
-  const AD_LABEL = /^(sponsored|ad|promoted|สนับสนุน|ได้รับการสนับสนุน|โฆษณา|広告|スポンサー|プロモーション|광고|赞助|贊助|广告|廣告|được tài trợ|bersponsor|ditaja|gesponsert|anzeige|sponsorisé|patrocinado|publicidad|sponsorizzato|реклама|مُموَّل|ممول)$/i;
+  let adSkips = 0;
   if (PLATFORM === 'tiktok') {
     const skipped = new Set();
     setInterval(() => {
@@ -752,19 +752,18 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
       const key = id || card.id;
       if (!key || skipped.has(key)) return;
       let ad = !!id && AD_IDS.has(id);
-      if (!ad) {
-        for (const el of card.querySelectorAll('span,div,p,a')) {
-          if (el.childElementCount) continue;
-          const t = (el.textContent || '').trim();
-          if (t.length > 1 && t.length < 24 && AD_LABEL.test(t)) {
-            ad = true;
-            break;
-          }
-        }
+      // The site's own "Sponsored" chip, drawn in the description layer of the current clip.
+      // That layer lags behind a step for a moment, so it is only trusted once things settle.
+      if (!ad && Date.now() - lastStep > 1200) {
+        const tag = document.querySelector('[data-e2e="anchoring-description-layer"] [data-e2e="ad-tag"]');
+        ad = !!tag && tag.getClientRects().length > 0;
       }
       if (!ad) return;
       // Marked as handled only once the feed really moved, so a refused step is retried.
-      if (step(lastDir)) skipped.add(key);
+      if (step(lastDir)) {
+        skipped.add(key);
+        adSkips += 1;
+      }
     }, 600);
   }
 
@@ -1692,6 +1691,8 @@ html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-
         likeButton: !!btn,
         liked: btn ? !!P.liked(btn) : null,
         profile: P.profile(),
+        ads: Array.from(AD_IDS),
+        adsSkipped: adSkips,
       };
     },
     next: () => step(1),
