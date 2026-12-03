@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "page",
+  "description": "Supported video sites may only send Need Reels UI events. No other Tauri API is exposed to them.",
+  "windows": ["main", "peek"],
+  "remote": {
+    "urls": ["https://*.tiktok.com/*", "https://*.youtube.com/*", "https://*.facebook.com/*"]
+  },
+  "permissions": ["allow-nr-event"]
+}
