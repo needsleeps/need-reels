@@ -10,7 +10,7 @@ use settings::{is_allowed_url, Settings, FLAGS, PLATFORMS};
 use tauri::{
     menu::{CheckMenuItem, CheckMenuItemBuilder, MenuBuilder, MenuItemBuilder, SubmenuBuilder},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, LogicalSize, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, Wry,
+    AppHandle, LogicalSize, Manager, PhysicalPosition, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, Wry,
 };
 
 const INJECT: &str = include_str!("../inject/inject.js");
@@ -229,6 +229,32 @@ fn remember_size(s: &mut Settings, w: &WebviewWindow) {
             }
         }
     }
+    if let Ok(p) = w.outer_position() {
+        if s.portrait {
+            s.portrait_pos = Some((p.x, p.y));
+        } else {
+            s.landscape_pos = Some((p.x, p.y));
+        }
+    }
+}
+
+/// Moves the window back to where it was left in the current layout, unless that spot is no
+/// longer on any connected monitor (a screen was unplugged or rearranged).
+fn restore_position(s: &Settings, w: &WebviewWindow) {
+    let Some((x, y)) = (if s.portrait { s.portrait_pos } else { s.landscape_pos }) else { return };
+    let Ok(monitors) = w.available_monitors() else { return };
+    // The top strip is what the window is dragged by, so that is the part that must be reachable.
+    let (grab_x, grab_y) = (x + 60, y + 15);
+    let reachable = monitors.iter().any(|m| {
+        let (p, size) = (m.position(), m.size());
+        grab_x >= p.x
+            && grab_x < p.x + size.width as i32
+            && grab_y >= p.y
+            && grab_y < p.y + size.height as i32
+    });
+    if reachable {
+        let _ = w.set_position(PhysicalPosition::new(x, y));
+    }
 }
 
 // ------------------------------------------------------------------ settings changes
@@ -263,6 +289,7 @@ fn set_flag(app: &AppHandle, key: &str, value: Option<bool>) {
                 let _ = w.unmaximize();
                 let (width, height) = if new { s.portrait_size } else { s.landscape_size };
                 let _ = w.set_size(LogicalSize::new(width, height));
+                restore_position(&s, w);
             }
         }
         "always_on_top" => {
@@ -362,6 +389,7 @@ fn build_main(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         s.webview_args
     ));
     let win = builder.build()?;
+    restore_position(&s, &win);
     if s.opacity < 100 {
         set_opacity(&win, s.opacity);
     }

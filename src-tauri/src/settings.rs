@@ -14,6 +14,10 @@ pub struct Settings {
     pub portrait: bool,
     pub landscape_size: (f64, f64),
     pub portrait_size: (f64, f64),
+    /// Where the window was last left in each layout (physical pixels of its top-left
+    /// corner). `None` until the window has been closed once in that layout.
+    pub landscape_pos: Option<(i32, i32)>,
+    pub portrait_pos: Option<(i32, i32)>,
     pub always_on_top: bool,
     pub hide_titlebar: bool,
     pub click_through: bool,
@@ -78,6 +82,8 @@ impl Default for Settings {
             portrait: false,
             landscape_size: (1180.0, 760.0),
             portrait_size: (430.0, 860.0),
+            landscape_pos: None,
+            portrait_pos: None,
             always_on_top: false,
             hide_titlebar: false,
             click_through: false,
