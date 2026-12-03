@@ -4,7 +4,7 @@
   "description": "Supported video sites may only send Need Reels UI events. No other Tauri API is exposed to them.",
   "windows": ["main", "peek"],
   "remote": {
-    "urls": ["https://*.tiktok.com/*", "https://*.youtube.com/*", "https://*.facebook.com/*"]
+    "urls": ["https://*.tiktok.com/*", "https://*.youtube.com/*", "https://*.facebook.com/*", "https://*.instagram.com/*", "https://*.douyin.com/*"]
   },
   "permissions": ["allow-nr-event"]
 }

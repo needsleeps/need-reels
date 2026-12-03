@@ -28,8 +28,8 @@ ships its own Chromium, so it behaves the same everywhere and shows up as **Need
 
 ## Features
 
-- **Three platforms, one set of settings**: switch between TikTok, YouTube Shorts and
-  Facebook Reels from the floating controls, the settings dialog or the tray. Every
+- **Five platforms, one set of settings**: switch between TikTok, YouTube Shorts,
+  Facebook Reels, Instagram Reels and Douyin from the floating controls, the settings dialog or the tray. Every
   option is global and applies to whichever platform is showing.
 - **Double-click a clip to like it** (never un-likes), with a heart animation.
 - **Hidden scrollbars**: pages still scroll and lay out responsively.
@@ -147,6 +147,9 @@ next/previous, comments, like, creator link, plus its CSS), its host in
 - Facebook Reels requires being signed in. Next / previous, like and comments are located
   by accessible name (English and Thai). "Do not disturb" mutes notification sounds and
   hides chat tabs and pop-ups while keeping clip audio.
+- Instagram Reels and Douyin are new and experimental: both need you to sign in, the layout
+  fits the window, but next / previous, like, comments and the profile overlay have not been
+  verified on a signed-in account yet.
 - Tauri 3 and its CEF runtime are alpha software; expect rough edges.
 - Liking, commenting and following need you to be signed in on that site.
 - Signing in with Google/Facebook may be refused inside embedded browsers; QR-code or

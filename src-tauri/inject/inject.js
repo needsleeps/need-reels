@@ -11,7 +11,11 @@
       ? 'youtube'
       : /(^|\.)facebook\.com$/.test(HOST)
         ? 'facebook'
-        : null;
+        : /(^|\.)instagram\.com$/.test(HOST)
+          ? 'instagram'
+          : /(^|\.)douyin\.com$/.test(HOST)
+            ? 'douyin'
+            : null;
   if (!PLATFORM) return;
 
   // A viewer window has no use for web notifications: answer "denied" so sites neither raise the
@@ -511,7 +515,107 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
         btn.getAttribute('aria-pressed') === 'true' ||
         /^(remove like|unlike|เลิกถูกใจ|ลบถูกใจ)/i.test(btn.getAttribute('aria-label') || ''),
     },
+
+    // Instagram: obfuscated class names, so controls are found by accessible name. The reels
+    // feed is a scroll-snap list; clips are stepped by scrolling to the neighbouring <video>.
+    instagram: {
+      css: `
+html{--nr-nav-w:72px}
+html.nr-gest main,html.nr-gest main *{-webkit-user-select:none;user-select:none}
+`,
+      isFeed: () => /^\/reels?(\/|$)/.test(location.pathname),
+      ambient() {
+        return this.isFeed() ? null : false;
+      },
+      step(dir) {
+        if (!this.isFeed()) return false;
+        return scrollToNeighbour(dir);
+      },
+      comments() {
+        return this.isFeed() && press(byLabel(/^(comment|ความคิดเห็น|แสดงความคิดเห็น)$/i));
+      },
+      profile() {
+        const v = activeVideo();
+        let n = v;
+        for (let i = 0; n && i < 12; i++, n = n.parentElement) {
+          for (const a of n.querySelectorAll('a[href^="/"][role="link"]')) {
+            const m = (a.getAttribute('href') || '').match(/^\/([A-Za-z0-9._]+)\/(reels\/)?$/);
+            if (m && !/^(reels?|explore|direct|accounts|p|stories)$/.test(m[1]) && visible(a)) return location.origin + '/' + m[1] + '/';
+          }
+        }
+        return null;
+      },
+      likeButton() {
+        if (!this.isFeed()) return null;
+        return byLabel(/^(like|unlike|ถูกใจ|เลิกถูกใจ)$/i);
+      },
+      liked: (btn) => /^(unlike|เลิกถูกใจ)$/i.test(btn.getAttribute('aria-label') || ''),
+    },
+
+    // Douyin (web): the player is driven with the site's own keyboard shortcuts.
+    douyin: {
+      css: `
+html{--nr-nav-w:72px}
+/* The desktop site refuses to go narrower than 580px; let it fit a phone-shaped window. */
+body{min-width:0!important}
+html.nr-hide-nav #douyin-navigation{display:none!important}
+html.nr-hide-nav #douyin-right-container > div:has([data-e2e="searchbar-input"]):not(:has(#slidelist)){display:none!important}
+html.nr-feed.nr-fill #douyin-right-container{margin:0!important;padding:0!important;width:100vw!important;max-width:100vw!important}
+html.nr-feed.nr-fill #douyin-right-container > div:has(#slidelist),html.nr-feed.nr-fill #douyin-right-container div:has(> #slidelist),
+html.nr-feed.nr-fill #douyin-right-container div:has(> div > #slidelist){padding:0!important;margin:0!important;width:100%!important;height:100vh!important}
+html.nr-feed.nr-fill #slidelist{width:100vw!important;height:100vh!important;padding:0!important;margin:0!important}
+html.nr-feed.nr-fill #slidelist [data-e2e="slideList"]{width:100%!important;height:100%!important;inset:0!important;padding:0!important}
+html.nr-feed.nr-fill #slidelist [data-e2e="slideList"] > div{width:100%!important;height:100%!important}
+html.nr-feed.nr-fill [data-e2e="feed-item"],html.nr-feed.nr-fill [data-e2e="feed-active-video"]{width:100%!important;height:100%!important;border-radius:0!important}
+/* the sign-in panel is 740px wide; shrink it to fit instead of cutting it off */
+@media (max-width:760px){#login-panel-new{zoom:min(1, calc(100vw / 740px))}}
+html.nr-gest [data-e2e="feed-active-video"],html.nr-gest [data-e2e="feed-active-video"] *{-webkit-user-select:none;user-select:none}
+`,
+      isFeed: () => !!document.querySelector('[data-e2e="feed-active-video"]'),
+      video: () => document.querySelector('[data-e2e="feed-active-video"] video'),
+      ambient() {
+        return this.isFeed() ? null : false;
+      },
+      step(dir) {
+        if (!this.isFeed()) return false;
+        const btn = document.querySelector(
+          dir > 0 ? '[data-e2e="video-switch-next-arrow"]' : '[data-e2e="video-switch-prev-arrow"]'
+        );
+        if (btn) btn.click();
+        else key(dir > 0 ? 'ArrowDown' : 'ArrowUp');
+        return true;
+      },
+      comments() {
+        return press(onScreen('[data-e2e="feed-comment-icon"]', document.querySelector('[data-e2e="feed-active-video"]')));
+      },
+      profile() {
+        const a = onScreen('a[href*="/user/"]', document.querySelector('[data-e2e="feed-active-video"]'));
+        return a ? new URL(a.getAttribute('href'), location.origin).href.split('?')[0] : null;
+      },
+      likeButton() {
+        return onScreen('[data-e2e="video-player-digg"]', document.querySelector('[data-e2e="feed-active-video"]'));
+      },
+      liked: (btn) => btn.getAttribute('data-e2e-state') === 'video-player-digged',
+    },
   };
+
+  // For feeds that are a scroll-snap list of clips: bring the next / previous <video> to the
+  // middle of the window.
+  function scrollToNeighbour(dir) {
+    const cur = activeVideo();
+    if (!cur) return false;
+    const mid = (v) => { const r = v.getBoundingClientRect(); return r.top + r.height / 2; };
+    const here = mid(cur);
+    let best = null;
+    for (const v of document.querySelectorAll('video')) {
+      if (v === cur) continue;
+      const d = (mid(v) - here) * dir;
+      if (d > 40 && (!best || d < best.d)) best = { v, d };
+    }
+    if (!best) return false;
+    best.v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  }
   const P = ADAPTERS[PLATFORM];
   installCss(BASE_CSS + P.css);
 
@@ -774,6 +878,8 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     tiktok: 'M10 17a3 3 0 1 1-3-3 M10 17V4.5 M10 4.5c.6 2.7 2.6 4.3 5.5 4.5',
     youtube: 'M3.5 7.5h17v9h-17z M10.3 9.8l4.2 2.2-4.2 2.2z',
     facebook: 'M14.8 4.5h-1.7A3.1 3.1 0 0 0 10 7.6V20 M7 11.5h7',
+    instagram: 'M7.5 4h9A3.5 3.5 0 0 1 20 7.5v9a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9A3.5 3.5 0 0 1 7.5 4z M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z M16.6 7.4h.01',
+    douyin: 'M9.5 17.5a3 3 0 1 1-3-3 M9.5 17.5V4 M9.5 4c.4 2.6 2.4 4.4 5 4.6 M14.5 12.5v4a5 5 0 0 1-5 5',
     auto: 'M6 5l9 7-9 7z M18.5 5v14',
     through: 'M6 4l5 15 2.3-6.2L19.5 10.5z',
     pin: 'M9 4h6l-1 6 3 3H7l3-3z M12 13v7',
@@ -846,7 +952,13 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
   const RTL = LANG === 'ar' || LANG === 'fa' || LANG === 'he';
   const T = (en, th) => (I18N[LANG] && I18N[LANG][en]) || (LANG === 'th' && th) || en;
 
-  const PLATFORMS = { tiktok: 'TikTok', youtube: 'YouTube Shorts', facebook: 'Facebook Reels' };
+  const PLATFORMS = {
+    tiktok: 'TikTok',
+    youtube: 'YouTube Shorts',
+    facebook: 'Facebook Reels',
+    instagram: 'Instagram Reels',
+    douyin: 'Douyin',
+  };
   const POS_KEY = 'needreels.bar.pos';
   const OPEN_KEY = 'needreels.bar.open';
   let bar = null;

@@ -94,7 +94,7 @@ jobs:
           $a = @()
           if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { $a += '-c', 'src-tauri/tauri.ci.json' }
           $a += "${{ matrix.args }}".Split(' ', [StringSplitOptions]::RemoveEmptyEntries)
-          npx tauri build @a
+          npx tauri build --verbose @a
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: List outputs
@@ -102,6 +102,7 @@ jobs:
         shell: bash
         run: |
           find src-tauri/target -maxdepth 6 -path '*/release/bundle/*' -type f -exec ls -la {} \; || true
+          find .cef -maxdepth 3 -not -path '*/include/*' -not -path '*/libcef_dll/*' -not -path '*/locales/*' | head -80 || true
 
       - uses: actions/upload-artifact@v4
         with:

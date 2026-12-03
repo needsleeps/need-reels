@@ -65,7 +65,7 @@ fn i18n_script() -> &'static str {
 const OPACITY_STEPS: &[u8] = &[100, 90, 80, 70, 60, 50, 40, 30];
 const MAIN: &str = "main";
 const PEEK: &str = "peek";
-const PAGE_GUARD: &str = r"if(window.top!==window||!/(^|\.)(tiktok|youtube|facebook)\.com$/.test(location.hostname))return;";
+const PAGE_GUARD: &str = r"if(window.top!==window||!/(^|\.)(tiktok|youtube|facebook|instagram|douyin)\.com$/.test(location.hostname))return;";
 
 struct AppState {
     dir: PathBuf,
@@ -636,6 +636,8 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         ("tiktok", "TikTok"),
         ("youtube", "YouTube Shorts"),
         ("facebook", "Facebook Reels"),
+        ("instagram", "Instagram Reels"),
+        ("douyin", "Douyin"),
     ] {
         platform_menu = platform_menu.item(&check(&format!("pf_{id}"), label, s.platform == id)?);
     }

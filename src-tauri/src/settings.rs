@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(default)]
 pub struct Settings {
-    /// Which site the main window shows: "tiktok", "youtube" or "facebook".
+    /// Which site the main window shows: one of `PLATFORMS`.
     pub platform: String,
     /// Start page per platform. Every other setting is global and applies to all of them.
     pub start_urls: StartUrls,
@@ -51,6 +51,8 @@ pub struct StartUrls {
     pub tiktok: String,
     pub youtube: String,
     pub facebook: String,
+    pub instagram: String,
+    pub douyin: String,
 }
 
 impl Default for StartUrls {
@@ -59,11 +61,13 @@ impl Default for StartUrls {
             tiktok: "https://www.tiktok.com/foryou".into(),
             youtube: "https://www.youtube.com/shorts".into(),
             facebook: "https://www.facebook.com/reel/".into(),
+            instagram: "https://www.instagram.com/reels/".into(),
+            douyin: "https://www.douyin.com/?recommend=1".into(),
         }
     }
 }
 
-pub const PLATFORMS: &[&str] = &["tiktok", "youtube", "facebook"];
+pub const PLATFORMS: &[&str] = &["tiktok", "youtube", "facebook", "instagram", "douyin"];
 
 impl Default for Settings {
     fn default() -> Self {
@@ -192,6 +196,8 @@ impl Settings {
             ("tiktok", &mut self.start_urls.tiktok, defaults.tiktok),
             ("youtube", &mut self.start_urls.youtube, defaults.youtube),
             ("facebook", &mut self.start_urls.facebook, defaults.facebook),
+            ("instagram", &mut self.start_urls.instagram, defaults.instagram),
+            ("douyin", &mut self.start_urls.douyin, defaults.douyin),
         ] {
             if platform_of(url) != Some(name) {
                 *url = default;
@@ -257,6 +263,8 @@ impl Settings {
         match platform {
             "youtube" => &self.start_urls.youtube,
             "facebook" => &self.start_urls.facebook,
+            "instagram" => &self.start_urls.instagram,
+            "douyin" => &self.start_urls.douyin,
             _ => &self.start_urls.tiktok,
         }
     }
@@ -274,7 +282,13 @@ pub fn platform_of(url: &str) -> Option<&'static str> {
         return None;
     }
     let host = host.to_ascii_lowercase();
-    for (name, domain) in [("tiktok", "tiktok.com"), ("youtube", "youtube.com"), ("facebook", "facebook.com")] {
+    for (name, domain) in [
+        ("tiktok", "tiktok.com"),
+        ("youtube", "youtube.com"),
+        ("facebook", "facebook.com"),
+        ("instagram", "instagram.com"),
+        ("douyin", "douyin.com"),
+    ] {
         if host == domain || host.ends_with(&format!(".{domain}")) {
             return Some(name);
         }
@@ -297,6 +311,10 @@ mod tests {
         assert_eq!(platform_of("https://tiktok.com"), Some("tiktok"));
         assert_eq!(platform_of("https://www.youtube.com/shorts/abc"), Some("youtube"));
         assert_eq!(platform_of("https://m.facebook.com/reel/1"), Some("facebook"));
+        assert_eq!(platform_of("https://www.instagram.com/reels/"), Some("instagram"));
+        assert_eq!(platform_of("https://www.douyin.com/?recommend=1"), Some("douyin"));
+        assert!(!is_allowed_url("https://instagram.com.evil.example/"));
+        assert!(!is_allowed_url("https://notdouyin.com/"));
         assert!(!is_allowed_url("http://www.tiktok.com/"));
         assert!(!is_allowed_url("https://tiktok.com.evil.example/"));
         assert!(!is_allowed_url("https://eviltiktok.com/"));
