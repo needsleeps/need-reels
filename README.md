@@ -16,9 +16,36 @@ click-through and 30 interface languages. Free and open source, for Windows, mac
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2a2d34)
 
 <!-- LANGS:START -->
-**English** · [ไทย](docs/README.th.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [한국어](docs/README.ko.md) · [Tiếng Việt](docs/README.vi.md) · [Bahasa Indonesia](docs/README.id.md) · [Bahasa Melayu](docs/README.ms.md) · [Filipino](docs/README.fil.md)<br>
-[हिन्दी](docs/README.hi.md) · [বাংলা](docs/README.bn.md) · [Español](docs/README.es.md) · [Português](docs/README.pt.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Deutsch](docs/README.de.md) · [Nederlands](docs/README.nl.md) · [Svenska](docs/README.sv.md) · [Русский](docs/README.ru.md)<br>
-[Українська](docs/README.uk.md) · [Polski](docs/README.pl.md) · [Čeština](docs/README.cs.md) · [Română](docs/README.ro.md) · [Magyar](docs/README.hu.md) · [Ελληνικά](docs/README.el.md) · [Türkçe](docs/README.tr.md) · [العربية](docs/README.ar.md) · [فارسی](docs/README.fa.md) · [עברית](docs/README.he.md)
+**English** ·
+[ไทย](docs/README.th.md) ·
+[日本語](docs/README.ja.md) ·
+[简体中文](docs/README.zh-CN.md) ·
+[繁體中文](docs/README.zh-TW.md) ·
+[한국어](docs/README.ko.md) ·
+[Tiếng Việt](docs/README.vi.md) ·
+[Bahasa Indonesia](docs/README.id.md) ·
+[Bahasa Melayu](docs/README.ms.md) ·
+[Filipino](docs/README.fil.md) ·
+[हिन्दी](docs/README.hi.md) ·
+[বাংলা](docs/README.bn.md) ·
+[Español](docs/README.es.md) ·
+[Português](docs/README.pt.md) ·
+[Français](docs/README.fr.md) ·
+[Italiano](docs/README.it.md) ·
+[Deutsch](docs/README.de.md) ·
+[Nederlands](docs/README.nl.md) ·
+[Svenska](docs/README.sv.md) ·
+[Русский](docs/README.ru.md) ·
+[Українська](docs/README.uk.md) ·
+[Polski](docs/README.pl.md) ·
+[Čeština](docs/README.cs.md) ·
+[Română](docs/README.ro.md) ·
+[Magyar](docs/README.hu.md) ·
+[Ελληνικά](docs/README.el.md) ·
+[Türkçe](docs/README.tr.md) ·
+[العربية](docs/README.ar.md) ·
+[فارسی](docs/README.fa.md) ·
+[עברית](docs/README.he.md)
 <!-- LANGS:END -->
 
 ### [⬇ Download the latest version](https://github.com/needsleeps/need-reels/releases/latest)

@@ -17,9 +17,36 @@ für Windows, macOS und Linux.
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2a2d34)
 
 <!-- LANGS:START -->
-[English](../README.md) · [ไทย](README.th.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Bahasa Melayu](README.ms.md) · [Filipino](README.fil.md)<br>
-[हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Deutsch** · [Nederlands](README.nl.md) · [Svenska](README.sv.md) · [Русский](README.ru.md)<br>
-[Українська](README.uk.md) · [Polski](README.pl.md) · [Čeština](README.cs.md) · [Română](README.ro.md) · [Magyar](README.hu.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md)
+[English](../README.md) ·
+[ไทย](README.th.md) ·
+[日本語](README.ja.md) ·
+[简体中文](README.zh-CN.md) ·
+[繁體中文](README.zh-TW.md) ·
+[한국어](README.ko.md) ·
+[Tiếng Việt](README.vi.md) ·
+[Bahasa Indonesia](README.id.md) ·
+[Bahasa Melayu](README.ms.md) ·
+[Filipino](README.fil.md) ·
+[हिन्दी](README.hi.md) ·
+[বাংলা](README.bn.md) ·
+[Español](README.es.md) ·
+[Português](README.pt.md) ·
+[Français](README.fr.md) ·
+[Italiano](README.it.md) ·
+**Deutsch** ·
+[Nederlands](README.nl.md) ·
+[Svenska](README.sv.md) ·
+[Русский](README.ru.md) ·
+[Українська](README.uk.md) ·
+[Polski](README.pl.md) ·
+[Čeština](README.cs.md) ·
+[Română](README.ro.md) ·
+[Magyar](README.hu.md) ·
+[Ελληνικά](README.el.md) ·
+[Türkçe](README.tr.md) ·
+[العربية](README.ar.md) ·
+[فارسی](README.fa.md) ·
+[עברית](README.he.md)
 <!-- LANGS:END -->
 
 ### [⬇ Neueste Version herunterladen](https://github.com/needsleeps/need-reels/releases/latest)
