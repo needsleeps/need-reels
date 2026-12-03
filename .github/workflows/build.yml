@@ -20,10 +20,14 @@ jobs:
         include:
           - os: windows-latest
             name: windows-x64
-          - os: ubuntu-22.04
+          - os: ubuntu-24.04
             name: linux-x64
           - os: macos-latest
             name: macos-arm64
+          - os: macos-latest
+            name: macos-x64
+            args: --target x86_64-apple-darwin
+            target: x86_64-apple-darwin
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     steps:
@@ -34,7 +38,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential cmake ninja-build pkg-config patchelf \
-            libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev \
+            libgtk-4-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev \
             libnss3-dev libatk1.0-dev libatk-bridge2.0-dev libcups2-dev libdrm-dev \
             libxkbcommon-dev libxcomposite-dev libxdamage-dev libxrandr-dev libgbm-dev \
             libpango1.0-dev libasound2-dev libx11-dev libxcb1-dev
@@ -55,6 +59,8 @@ jobs:
           node-version: 22
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -62,11 +68,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Compile
-        run: cargo build --release --manifest-path src-tauri/Cargo.toml
-
       - name: Unit tests
-        run: cargo test --release --manifest-path src-tauri/Cargo.toml
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml ${{ matrix.args }}
 
       # The alpha bundler still asks for two ANGLE libraries that Chromium 154 no
       # longer ships as separate files. Empty stand-ins let it finish.
@@ -81,25 +84,33 @@ jobs:
             }
           }
 
+      # Without the signing secret the build still works, it just skips updater artifacts.
       - name: Bundle
-        shell: bash
-        run: npx tauri build -c '{"bundle":{"createUpdaterArtifacts":false}}'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          $a = @()
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { $a += '-c', 'src-tauri/tauri.ci.json' }
+          $a += "${{ matrix.args }}".Split(' ', [StringSplitOptions]::RemoveEmptyEntries)
+          npx tauri build @a
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: List outputs
         if: always()
         shell: bash
         run: |
-          ls -la src-tauri/target/release || true
-          find src-tauri/target/release/bundle -maxdepth 3 -type f -exec ls -la {} \; || true
+          find src-tauri/target -maxdepth 6 -path '*/release/bundle/*' -type f -exec ls -la {} \; || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: need-reels-${{ matrix.name }}
           if-no-files-found: error
           path: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/msi/*.msi
-            src-tauri/target/release/bundle/deb/*.deb
-            src-tauri/target/release/bundle/rpm/*.rpm
-            src-tauri/target/release/bundle/appimage/*.AppImage
-            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/**/release/bundle/nsis/*
+            src-tauri/target/**/release/bundle/deb/*.deb
+            src-tauri/target/**/release/bundle/rpm/*.rpm
+            src-tauri/target/**/release/bundle/appimage/*.AppImage*
+            src-tauri/target/**/release/bundle/dmg/*.dmg
+            src-tauri/target/**/release/bundle/macos/*.tar.gz*

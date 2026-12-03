@@ -14,7 +14,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["nsis", "deb", "rpm", "appimage", "dmg", "app"],
     "createUpdaterArtifacts": true,
     "category": "Entertainment",
     "shortDescription": "Desktop shell for TikTok, YouTube Shorts and Facebook Reels",
@@ -30,7 +30,7 @@
     ],
     "windows": {
       "webviewInstallMode": {
-        "type": "downloadBootstrapper"
+        "type": "skip"
       }
     }
   },
