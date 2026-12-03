@@ -7,4 +7,4 @@ src-tauri/gen/
 Thumbs.db
 backup-*/
 *.log
-.github/workflows/
+.cef/
