@@ -115,6 +115,8 @@ html:not(.nr-ambient) .nr-amb{display:none}
 html.nr-noscroll,html.nr-noscroll *{scrollbar-width:none!important}
 html.nr-noscroll ::-webkit-scrollbar,html.nr-noscroll::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
 .nr-amb.nr-global{position:fixed;z-index:-1}
+/* An image that failed to load (for example a clip's cover) would show its alt text over the clip. */
+img.nr-broken{visibility:hidden!important}
 .nr-heart{position:fixed;z-index:2147483100;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;
   animation:nr-heart .85s ease-out forwards}
 .nr-heart svg{width:100%;height:100%;fill:#fe2c55;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
@@ -309,6 +311,14 @@ html.nr-notitle #nr-drag{display:block}
   //   step(dir)  go to the next (+1) / previous (-1) clip
   //   comments() open the comment panel          profile() creator page URL or null
   //   likeButton() / liked(btn)                  used by double-click to like
+  // Hide images that fail to load; show them again if a later source loads.
+  document.addEventListener('error', (e) => {
+    if (e.target instanceof HTMLImageElement) e.target.classList.add('nr-broken');
+  }, true);
+  document.addEventListener('load', (e) => {
+    if (e.target instanceof HTMLImageElement) e.target.classList.remove('nr-broken');
+  }, true);
+
   const ARTICLE = '[data-e2e="recommend-list-item-container"]';
   const FB_CARD = 'div[data-video-id]';
   const ADAPTERS = {
