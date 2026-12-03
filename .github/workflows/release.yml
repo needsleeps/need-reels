@@ -92,4 +92,6 @@ jobs:
           releaseDraft: true
           prerelease: false
           updaterJsonPreferNsis: true
+          # jobs update latest.json at the same time; retry instead of failing the job
+          retryAttempts: 3
           args: ${{ matrix.args }}
