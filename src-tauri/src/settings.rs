@@ -140,7 +140,10 @@ pub const PIN_IDS: &[&str] = &[
     "settings",
 ];
 /// Accepted values of `language`.
-pub const LANGUAGES: &[&str] = &["auto", "en", "th", "ja", "zh"];
+pub const LANGUAGES: &[&str] = &[
+    "auto", "en", "th", "ja", "zh", "zh-TW", "ko", "vi", "id", "ms", "fil", "hi", "bn", "es", "pt", "fr",
+    "it", "de", "nl", "sv", "ru", "uk", "pl", "cs", "ro", "hu", "el", "tr", "ar", "fa", "he",
+];
 pub const MAX_PINS: usize = 8;
 
 impl Settings {

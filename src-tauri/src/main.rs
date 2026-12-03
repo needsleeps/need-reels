@@ -15,6 +15,53 @@ use tauri::{
 };
 
 const INJECT: &str = include_str!("../inject/inject.js");
+
+/// UI translations injected with the page script. English is built in and Thai is inline in
+/// `inject.js`; keep this list in step with `settings::LANGUAGES`.
+const LOCALES: &[(&str, &str)] = &[
+    ("ja", include_str!("../inject/locales/ja.json")),
+    ("zh", include_str!("../inject/locales/zh.json")),
+    ("zh-TW", include_str!("../inject/locales/zh-TW.json")),
+    ("ko", include_str!("../inject/locales/ko.json")),
+    ("vi", include_str!("../inject/locales/vi.json")),
+    ("id", include_str!("../inject/locales/id.json")),
+    ("ms", include_str!("../inject/locales/ms.json")),
+    ("fil", include_str!("../inject/locales/fil.json")),
+    ("hi", include_str!("../inject/locales/hi.json")),
+    ("bn", include_str!("../inject/locales/bn.json")),
+    ("es", include_str!("../inject/locales/es.json")),
+    ("pt", include_str!("../inject/locales/pt.json")),
+    ("fr", include_str!("../inject/locales/fr.json")),
+    ("it", include_str!("../inject/locales/it.json")),
+    ("de", include_str!("../inject/locales/de.json")),
+    ("nl", include_str!("../inject/locales/nl.json")),
+    ("sv", include_str!("../inject/locales/sv.json")),
+    ("ru", include_str!("../inject/locales/ru.json")),
+    ("uk", include_str!("../inject/locales/uk.json")),
+    ("pl", include_str!("../inject/locales/pl.json")),
+    ("cs", include_str!("../inject/locales/cs.json")),
+    ("ro", include_str!("../inject/locales/ro.json")),
+    ("hu", include_str!("../inject/locales/hu.json")),
+    ("el", include_str!("../inject/locales/el.json")),
+    ("tr", include_str!("../inject/locales/tr.json")),
+    ("ar", include_str!("../inject/locales/ar.json")),
+    ("fa", include_str!("../inject/locales/fa.json")),
+    ("he", include_str!("../inject/locales/he.json")),
+];
+
+/// `window.__NR_I18N__={...};` built once from `LOCALES`. A broken file is skipped.
+fn i18n_script() -> &'static str {
+    static SCRIPT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SCRIPT.get_or_init(|| {
+        let mut all = serde_json::Map::new();
+        for (code, json) in LOCALES {
+            if let Ok(v @ serde_json::Value::Object(_)) = serde_json::from_str(json) {
+                all.insert((*code).to_string(), v);
+            }
+        }
+        format!("window.__NR_I18N__={};", serde_json::Value::Object(all))
+    })
+}
 const OPACITY_STEPS: &[u8] = &[100, 90, 80, 70, 60, 50, 40, 30];
 const MAIN: &str = "main";
 const PEEK: &str = "peek";
@@ -42,7 +89,7 @@ fn snapshot(app: &AppHandle) -> Settings {
 fn init_script(app: &AppHandle, peek: bool) -> String {
     let st = app.state::<AppState>();
     let boot = st.settings.lock().unwrap().page_json(peek);
-    let mut out = format!("window.__NR_BOOT__={boot};\n{INJECT}\n");
+    let mut out = format!("window.__NR_BOOT__={boot};\n{}\n{INJECT}\n", i18n_script());
     if let Ok(css) = fs::read_to_string(st.dir.join("user.css")) {
         if !css.trim().is_empty() {
             let css = serde_json::to_string(&css).unwrap_or_default();
@@ -790,4 +837,30 @@ fn main() {
         })
         .run(tauri::generate_context!())
         .expect("error while running Need Reels");
+}
+
+#[cfg(test)]
+mod i18n_tests {
+    use super::LOCALES;
+    use serde_json::{Map, Value};
+
+    /// Every locale file must parse and carry exactly the keys of `en.json`, and every
+    /// selectable language except auto / en / th (built in) must have a file.
+    #[test]
+    fn locales_match_the_english_keys() {
+        let en: Map<String, Value> = serde_json::from_str(include_str!("../inject/locales/en.json")).unwrap();
+        for (code, json) in LOCALES {
+            let m: Map<String, Value> = serde_json::from_str(json).unwrap_or_else(|e| panic!("{code}: {e}"));
+            let missing: Vec<_> = en.keys().filter(|k| !m.contains_key(*k)).collect();
+            let extra: Vec<_> = m.keys().filter(|k| !en.contains_key(*k)).collect();
+            assert!(missing.is_empty() && extra.is_empty(), "{code}: missing {missing:?}, extra {extra:?}");
+            assert!(m.values().all(|v| v.as_str().is_some_and(|s| !s.trim().is_empty())), "{code}: empty value");
+            assert!(crate::settings::LANGUAGES.contains(code), "{code} is not selectable");
+        }
+        for lang in crate::settings::LANGUAGES {
+            let built_in = matches!(*lang, "auto" | "en" | "th");
+            assert!(built_in || LOCALES.iter().any(|(c, _)| c == lang), "{lang} has no locale file");
+        }
+        assert_eq!(crate::settings::LANGUAGES.len(), 31, "30 languages plus auto");
+    }
 }

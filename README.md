@@ -56,7 +56,7 @@ ships its own Chromium, so it behaves the same everywhere and shows up as **Need
   bar is hidden. Click to open, drag to put them anywhere (the position is remembered),
   double-click to reset.
 - **In-app settings dialog** (floating controls → sliders icon, or tray → *Settings…*):
-  every switch plus an opacity slider, without touching the tray. The interface follows the system language or your choice: English, Thai, Japanese or Simplified Chinese.
+  every switch plus an opacity slider, without touching the tray. The interface follows the system language or your choice of 30 languages (right-to-left for Arabic, Persian and Hebrew). Translations live in `src-tauri/inject/locales/*.json`; corrections from native speakers are welcome.
 - **Tray menu**: show/hide, auto-play next clip, always on top, hide title bar,
   click-through, opacity, portrait layout, navigation, updates.
 - **Global shortcuts**: `Ctrl+Alt+Shift+X` click-through, `Ctrl+Alt+Shift+H` show/hide

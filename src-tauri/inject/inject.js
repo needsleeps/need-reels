@@ -172,6 +172,8 @@ html:not(.nr-notitle) #nr-bar .nr-move{display:none}
 #nr-modal .nr-val{width:38px;text-align:right;font-variant-numeric:tabular-nums}
 #nr-modal .nr-btns{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px}
 #nr-modal .nr-seg{display:flex;gap:6px;padding:8px 16px}
+#nr-modal .nr-select{flex:none;max-width:60%;height:34px;padding:0 10px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#2f2f2f;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+#nr-modal .nr-select option{background:#2f2f2f;color:#fff}
 #nr-modal .nr-seg .nr-btn{flex:1;text-align:center}
 #nr-modal .nr-btn.nr-on{background:#fe2c55;color:#fff}
 #nr-modal .nr-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px}
@@ -787,139 +789,62 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     bell: 'M6.5 16.5V11a5.5 5.5 0 0 1 9.4-3.9 M17.5 12v4.5h-11 M10.5 19.5h3 M4 4l16 16',
   };
   const SVG = 'http://www.w3.org/2000/svg';
-  // UI language follows the system language. English is the key; Thai is written inline at
-  // each call, other languages live in I18N. A missing entry falls back to English.
-  const I18N = {
-    ja: {
-      'Need Reels controls - click to open, drag to move, double-click to reset': 'Need Reels の操作パネル - クリックで開く、ドラッグで移動、ダブルクリックでリセット',
-      'Close and return to the feed': '閉じてフィードに戻る',
-      'Back': '戻る',
-      'Forward': '進む',
-      'Reload': '再読み込み',
-      'Settings': '設定',
-      'Drag to move the window': 'ドラッグしてウィンドウを移動',
-      'Show / hide the side menu': 'サイドメニューを表示 / 非表示',
-      'Portrait / landscape': '縦長 / 横長',
-      'Auto-play next': '自動で次へ',
-      'Click-through': 'クリック透過',
-      'Always on top': '常に最前面',
-      'Hide title bar': 'タイトルバーを隠す',
-      'Hide site menus': 'サイトのメニューを隠す',
-      'Portrait layout': '縦長レイアウト',
-      'Ambient backdrop': 'ぼかし背景',
-      'Edge-to-edge': '端まで表示',
-      'Double-click like': 'ダブルクリックでいいね',
-      'Gestures': 'ジェスチャー',
-      'Hide scrollbars': 'スクロールバーを隠す',
-      'FB do not disturb': 'FB おやすみモード',
-      'Next clip': '次の動画',
-      'Previous clip': '前の動画',
-      'Comments': 'コメント',
-      'Need Reels settings': 'Need Reels の設定',
-      'Close': '閉じる',
-      'Platform': 'プラットフォーム',
-      'Playback & view (all platforms)': '再生と表示（全プラットフォーム共通）',
-      'Auto-play next clip': '次の動画を自動再生',
-      'Double-click to like': 'ダブルクリックでいいね',
-      'Edge-to-edge player': '動画とコメントを端まで表示',
-      'No padding or rounded frame': '余白や角丸の枠なし',
-      'Blurred ambient backdrop': '動画のぼかし背景',
-      'Pages still scroll normally': 'ページは通常どおりスクロールできます',
-      'Swipe / drag gestures': 'スワイプ / ドラッグ操作',
-      'Facebook: do not disturb': 'Facebook: おやすみモード',
-      'No alert sounds, chat tabs / windows or notification pop-ups; clips keep their sound': '通知音、チャットタブ / ウィンドウ、通知ポップアップをオフにします。動画の音声はそのままです',
-      'Shortcut buttons beside the menu button': 'メニューボタン横のショートカット',
-      'Pick up to 8; they appear in the order you pick them.': '最大 8 個まで。選んだ順に並びます。',
-      'Above / below': '上下に並べる',
-      'Left / right': '左右に並べる',
-      'Window': 'ウィンドウ',
-      'Portrait (phone) layout': '縦長（スマホ風）レイアウト',
-      'Move with the top strip or Alt + drag': '上端のバーまたは Alt + ドラッグで移動',
-      'Window opacity': 'ウィンドウの不透明度',
-      'Opacity': '不透明度',
-      'Turn off again with ': '解除するには ',
-      ', the tray, or the click-through shortcut button': '、トレイ、またはクリック透過のショートカットボタン',
-      'Close button hides to tray': '閉じるボタンでトレイに隠す',
-      'Show / hide: ': '表示 / 非表示: ',
-      'App': 'アプリ',
-      'Update automatically': '自動アップデート',
-      'Check for updates': 'アップデートを確認',
-      'Open settings folder': '設定フォルダーを開く',
-      'Reset button position': 'ボタンの位置をリセット',
-      'Quit Need Reels': 'Need Reels を終了',
-      'Language': '言語',
-      'Auto': '自動',
-    },
-    zh: {
-      'Need Reels controls - click to open, drag to move, double-click to reset': 'Need Reels 控制栏 - 点击打开，拖动移动，双击重置',
-      'Close and return to the feed': '关闭并返回信息流',
-      'Back': '后退',
-      'Forward': '前进',
-      'Reload': '刷新',
-      'Settings': '设置',
-      'Drag to move the window': '拖动以移动窗口',
-      'Show / hide the side menu': '显示 / 隐藏侧边菜单',
-      'Portrait / landscape': '竖屏 / 横屏',
-      'Auto-play next': '自动播放下一个',
-      'Click-through': '点击穿透',
-      'Always on top': '窗口置顶',
-      'Hide title bar': '隐藏标题栏',
-      'Hide site menus': '隐藏网站菜单',
-      'Portrait layout': '竖屏布局',
-      'Ambient backdrop': '模糊背景',
-      'Edge-to-edge': '铺满窗口',
-      'Double-click like': '双击点赞',
-      'Gestures': '手势',
-      'Hide scrollbars': '隐藏滚动条',
-      'FB do not disturb': 'FB 免打扰',
-      'Next clip': '下一个视频',
-      'Previous clip': '上一个视频',
-      'Comments': '评论',
-      'Need Reels settings': 'Need Reels 设置',
-      'Close': '关闭',
-      'Platform': '平台',
-      'Playback & view (all platforms)': '播放与显示（适用于所有平台）',
-      'Auto-play next clip': '自动播放下一个视频',
-      'Double-click to like': '双击点赞',
-      'Edge-to-edge player': '视频和评论铺满窗口',
-      'No padding or rounded frame': '没有留白和圆角边框',
-      'Blurred ambient backdrop': '视频模糊背景',
-      'Pages still scroll normally': '页面仍可正常滚动',
-      'Swipe / drag gestures': '滑动 / 拖动手势',
-      'Facebook: do not disturb': 'Facebook：免打扰',
-      'No alert sounds, chat tabs / windows or notification pop-ups; clips keep their sound': '关闭提示音，隐藏聊天标签 / 窗口和通知弹窗；视频声音不受影响',
-      'Shortcut buttons beside the menu button': '菜单按钮旁的快捷按钮',
-      'Pick up to 8; they appear in the order you pick them.': '最多选择 8 个，按选择顺序排列。',
-      'Above / below': '上下排列',
-      'Left / right': '左右排列',
-      'Window': '窗口',
-      'Portrait (phone) layout': '竖屏（手机样式）布局',
-      'Move with the top strip or Alt + drag': '拖动顶部区域或按住 Alt 拖动来移动',
-      'Window opacity': '窗口不透明度',
-      'Opacity': '不透明度',
-      'Turn off again with ': '关闭方法：',
-      ', the tray, or the click-through shortcut button': '、托盘，或点击穿透快捷按钮',
-      'Close button hides to tray': '关闭按钮隐藏到托盘',
-      'Show / hide: ': '显示 / 隐藏：',
-      'App': '应用',
-      'Update automatically': '自动更新',
-      'Check for updates': '检查更新',
-      'Open settings folder': '打开配置文件夹',
-      'Reset button position': '重置按钮位置',
-      'Quit Need Reels': '退出 Need Reels',
-      'Language': '语言',
-      'Auto': '自动',
-    },
+  // UI language. English is the key and Thai is written inline at each call; every other
+  // language comes from inject/locales/<code>.json (see LOCALES in main.rs). A missing entry
+  // falls back to English. To add a language: add the JSON file, list it in main.rs and
+  // settings.rs::LANGUAGES, and add its native name here.
+  const I18N = window.__NR_I18N__ || {};
+  const LANG_NAMES = {
+    auto: 'Auto',
+    en: 'English',
+    th: 'ไทย',
+    ja: '日本語',
+    zh: '简体中文',
+    'zh-TW': '繁體中文',
+    ko: '한국어',
+    vi: 'Tiếng Việt',
+    id: 'Bahasa Indonesia',
+    ms: 'Bahasa Melayu',
+    fil: 'Filipino',
+    hi: 'हिन्दी',
+    bn: 'বাংলা',
+    es: 'Español',
+    pt: 'Português',
+    fr: 'Français',
+    it: 'Italiano',
+    de: 'Deutsch',
+    nl: 'Nederlands',
+    sv: 'Svenska',
+    ru: 'Русский',
+    uk: 'Українська',
+    pl: 'Polski',
+    cs: 'Čeština',
+    ro: 'Română',
+    hu: 'Magyar',
+    el: 'Ελληνικά',
+    tr: 'Türkçe',
+    ar: 'العربية',
+    fa: 'فارسی',
+    he: 'עברית',
+  };
+  // Maps a browser language tag to one of the codes above.
+  const systemLang = () => {
+    const tag = (navigator.language || 'en').toLowerCase();
+    const base = tag.split('-')[0];
+    if (base === 'zh') return /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh';
+    const alias = { tl: 'fil', in: 'id', iw: 'he', nb: 'sv', no: 'sv' };
+    const code = alias[base] || base;
+    return LANG_NAMES[code] && code !== 'auto' ? code : 'en';
   };
   // A choice made in this window wins until restart (the boot settings are fixed per window).
-  const LANG_NAMES = { auto: 'Auto', en: 'English', th: 'ไทย', ja: '日本語', zh: '中文' };
   let langPick = null;
   try {
     langPick = sessionStorage.getItem('nr-lang');
   } catch (e) {}
   const LANG_SET = LANG_NAMES[langPick] ? langPick : LANG_NAMES[S.language] ? S.language : 'auto';
-  const LANG = LANG_SET === 'auto' ? (navigator.language || 'en').toLowerCase().split('-')[0] : LANG_SET;
-  const T = (en, th) => (LANG === 'th' && th ? th : (I18N[LANG] && I18N[LANG][en]) || en);
+  const LANG = LANG_SET === 'auto' ? systemLang() : LANG_SET;
+  const RTL = LANG === 'ar' || LANG === 'fa' || LANG === 'he';
+  const T = (en, th) => (I18N[LANG] && I18N[LANG][en]) || (LANG === 'th' && th) || en;
 
   const PLATFORMS = { tiktok: 'TikTok', youtube: 'YouTube Shorts', facebook: 'Facebook Reels' };
   const POS_KEY = 'needreels.bar.pos';
@@ -1292,6 +1217,8 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     modal = el('div');
     modal.id = 'nr-modal';
     modal.setAttribute('role', 'dialog');
+    modal.dir = RTL ? 'rtl' : 'ltr';
+    modal.lang = LANG;
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', T('Need Reels settings', 'ตั้งค่า Need Reels'));
     modal.addEventListener('pointerdown', (e) => {
@@ -1411,21 +1338,22 @@ html.nr-gest ${FB_CARD} img,html.nr-gest ${FB_CARD} video{-webkit-user-drag:none
     );
 
     card.append(el('div', 'nr-sec', T('App', 'แอป')));
-    card.append(el('div', 'nr-note', T('Language', 'ภาษา')));
-    const langSeg = el('div', 'nr-seg');
+    const langSel = el('select', 'nr-select');
+    langSel.setAttribute('aria-label', T('Language', 'ภาษา'));
     for (const code of Object.keys(LANG_NAMES)) {
-      const b = actionButton(code === 'auto' ? T('Auto', 'อัตโนมัติ') : LANG_NAMES[code], () => {
-        if (code === LANG_SET) return;
-        try {
-          sessionStorage.setItem('nr-lang', code);
-        } catch (e) {}
-        send('language', code);
-        setTimeout(() => location.reload(), 150);
-      });
-      b.classList.toggle('nr-on', code === LANG_SET);
-      langSeg.append(b);
+      const o = el('option', null, code === 'auto' ? T('Auto', 'อัตโนมัติ') : LANG_NAMES[code]);
+      o.value = code;
+      o.selected = code === LANG_SET;
+      langSel.append(o);
     }
-    card.append(langSeg);
+    langSel.addEventListener('change', () => {
+      try {
+        sessionStorage.setItem('nr-lang', langSel.value);
+      } catch (e) {}
+      send('language', langSel.value);
+      setTimeout(() => location.reload(), 150);
+    });
+    card.append(row(T('Language', 'ภาษา'), null, langSel));
     card.append(toggleRow('auto_update', T('Update automatically', 'อัปเดตอัตโนมัติ')));
     const btns = el('div', 'nr-btns');
     btns.append(
