@@ -127,7 +127,7 @@ npm run build    # produce installers in src-tauri/target/release/bundle
 ## Releasing
 
 1. Bump `version` in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`.
-2. Run the **Release** workflow (Actions tab), or push a `vX.Y.Z` tag. It builds the
+2. Run the **Release** workflow by hand (Actions tab). It builds the
    Windows, macOS and Linux packages, signs the update files with the
    `TAURI_SIGNING_PRIVATE_KEY` repository secret and collects everything, including
    `latest.json`, in a draft release.
